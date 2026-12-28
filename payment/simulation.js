@@ -1,39 +1,52 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-export const people = { haneul: '하늘', bori: '보리' };
+import { people } from './catalog.js';
 export const products = { milk: '딸기 우유', bread: '크림빵', apple: '사과' };
 export const prices = { milk: 1200, bread: 1500, apple: 800 };
-export const roles = { same:'본인', self:'안경 쓴 본인', friend:'닮은 친구' };
+export const roles = { same:'본인', self:'안경 쓴 본인', friend:'친구' };
 export const moods = { normal:'기본', happy:'웃음', surprise:'놀람' };
 export const historyLimit = 6;
 
 export function start() {
   return {
     owner: 'haneul',
+    friend: 'bori',
     who: 'friend',
     mood: 'normal',
     item: 'milk',
     threshold: 80,
-    balances: { haneul: 10000, bori: 10000 },
+    balances: Object.fromEntries(Object.keys(people).map(id => [id, 10000])),
     history: []
   };
 }
 
-export function customer(owner, who) {
-  if (who === 'friend') return owner === 'haneul' ? 'bori' : 'haneul';
-  return owner;
+export function customer({owner, friend, who}) {
+  return who === 'friend' ? friend : owner;
+}
+
+// Keep the other face when possible. If the old friend becomes the wallet owner,
+// the previous owner is now the friend, so the two roles cannot silently coincide.
+export function selectPerson(state, slot, id) {
+  if (!Object.hasOwn(people, id)) throw Error('Unknown classroom portrait');
+  if (slot === 'owner') {
+    return { ...state, owner:id, friend:id === state.friend ? state.owner : state.friend };
+  }
+  if (slot !== 'payer') throw Error('Unknown portrait position');
+  if (id === state.owner) return { ...state, who:'same' };
+  return { ...state, friend:id, who:'friend' };
 }
 
 // The slider uses integer thresholds, but a model score may have a fractional part.
 export function targetRange(friend, self) {
-  const first = Math.max(50, Math.floor(friend) + 1);
+  const first = Math.floor(friend) + 1;
   const last = Math.min(100, Math.floor(self));
   return first <= last ? [first, last] : null;
 }
 
 // Only the independently measured similarity and the threshold control the match.
-export function preview({ owner, who, mood, item, threshold, balances }, score) {
+export function preview(state, score) {
   if (!Number.isFinite(score) || score < 0 || score > 100) throw Error('Missing or invalid similarity');
-  const person = customer(owner, who);
+  const { owner, who, mood, item, threshold, balances } = state;
+  const person = customer(state);
   const price = prices[item];
   const approved = score >= threshold;
   const outcome = !approved ? 'rejected' : balances[owner] < price ? 'insufficient' : 'paid';

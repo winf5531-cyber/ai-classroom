@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { compare, side } from './network.js';
 import { model } from './portrait-weights.js';
-import { drawPortrait, portraits } from './portraits.js';
-import { customer, moods, targetRange } from './simulation.js?v=2';
+import { drawPortrait } from './portraits.js?v=3';
+import { portraits, people } from './catalog.js';
+import { customer, moods, targetRange } from './simulation.js?v=3';
 
 function showFeatures(prefix, pixels, values) {
   const image = document.getElementById(prefix + '-image').getContext('2d');
@@ -25,13 +26,14 @@ function showFeatures(prefix, pixels, values) {
   graph.setAttribute('aria-label', label + '의 특징값 ' + Array.from(values, v => v.toFixed(2)).join(', '));
 }
 
-function drawCustomer(canvas, owner, who, mood) {
-  return drawPortrait(canvas, portraits[customer(owner, who)], who === 'self', mood);
+function drawCustomer(canvas, state) {
+  return drawPortrait(canvas, portraits[customer(state)], state.who === 'self', state.mood);
 }
 
-export function analyze({ owner, who, mood }) {
+export function analyze(state) {
+  const { owner, who, mood } = state;
   const registered = drawPortrait(document.getElementById('registered'), portraits[owner]);
-  const current = drawCustomer(document.getElementById('customer'), owner, who, mood);
+  const current = drawCustomer(document.getElementById('customer'), state);
   // Only the two rendered grayscale images and shared learned weights enter the network.
   const { left, right, score } = compare(registered, current, model);
   showFeatures('left', registered, left);
@@ -41,14 +43,15 @@ export function analyze({ owner, who, mood }) {
   const extra = document.createElement('canvas');
   function measure(role) {
     if (role === who) return score;
-    const pixels = drawCustomer(extra, owner, role, mood);
+    const pixels = drawCustomer(extra, { ...state, who:role });
     return compare(registered, pixels, model).score;
   }
   const friend = measure('friend');
   const self = measure('self');
   const range = targetRange(friend, self);
-  const condition = moods[mood] + ' 표정에서 닮은 친구는 ' + friend + '점, 안경 쓴 본인은 ' + self + '점이에요. ';
-  let answer = '이 표정에서는 두 사람을 구분할 수 있는 인증 기준이 없어요. 다른 표정으로 비교해 보세요.';
+  const condition = moods[mood] + ' 표정에서 친구(' + people[state.friend] + ')는 ' + friend +
+    '점, 안경 쓴 본인(' + people[owner] + ')은 ' + self + '점이에요. ';
+  let answer = '두 사람을 구분할 수 있는 인증 기준이 없어요. 다른 친구나 표정으로 비교해 보세요.';
   if (range) {
     const [low, high] = range;
     answer = low === high ? low + '점으로 맞춰 보세요.' : '인증 기준을 ' + low + '점 이상 ' + high + '점 이하로 맞춰 보세요.';

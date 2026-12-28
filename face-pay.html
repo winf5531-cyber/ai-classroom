@@ -9,8 +9,8 @@
   <meta name="description" content="가상 얼굴 그림으로 학습한 AI가 브라우저에서 두 얼굴의 유사도를 계산합니다. 카메라 없이 표정과 인증 기준을 바꿔 보고, 본인이 거절되거나 친구가 승인되는 이유를 알아보세요.">
   <link rel="canonical" href="https://xn--ai-s05j7fz88f.kr/face-pay.html">
   <link rel="icon" href="images/classroom-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="payment/style.css?v=2">
-  <script type="module" src="payment/app.js?v=2"></script>
+  <link rel="stylesheet" href="payment/style.css?v=3">
+  <script type="module" src="payment/app.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -53,7 +53,7 @@
   </header>
   <main id="main" class="wrap">
     <h1>얼굴 결제 체험</h1>
-    <p class="intro">가상 얼굴 그림으로 학습한 AI가 두 얼굴을 비교해요. 결제할 얼굴과 표정을 바꾸면 유사도가 어떻게 달라질까요?</p>
+    <p class="intro">얼굴을 눌러 두 사람을 골라 보세요. 가상 얼굴로 학습한 AI가 두 그림을 비교해 유사도를 계산해요.</p>
     <noscript><p>체험을 시작하려면 브라우저에서 자바스크립트를 켜세요.</p></noscript>
     <p id="loading" role="status" hidden>AI가 두 얼굴을 비교하고 있어요.</p>
     <p id="unavailable" role="alert" hidden>얼굴 그림을 분석할 수 없어 체험을 멈췄어요. <a href="face-pay.html">다시 불러오기</a></p>
@@ -63,20 +63,31 @@
           <div class="faces">
             <div class="person">
               <h2>등록한 얼굴</h2>
-              <canvas id="registered" class="portrait" role="img" aria-label="등록한 가상 인물" width="240" height="240"></canvas>
-              <select id="owner" aria-label="등록할 가상 인물"></select>
+              <button class="choose" type="button" id="owner" aria-haspopup="dialog" aria-controls="picker">
+                <canvas id="registered" class="portrait" aria-hidden="true" width="240" height="240"></canvas>
+                <span id="owner-name"></span>
+              </button>
             </div>
             <svg class="compare" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><path d="M3 10h24m-5-6 6 6-6 6M8 4l-6 6 6 6"/></svg>
             <div class="person">
               <h2>결제할 얼굴</h2>
-              <canvas id="customer" class="portrait" role="img" aria-label="결제할 가상 인물" width="240" height="240"></canvas>
-              <select id="expression" aria-label="결제할 얼굴의 표정"></select>
+              <button class="choose" type="button" id="payer" aria-haspopup="dialog" aria-controls="picker">
+                <canvas id="customer" class="portrait" aria-hidden="true" width="240" height="240"></canvas>
+                <span id="payer-name"></span>
+              </button>
             </div>
           </div>
-          <div class="person-options" role="group" aria-label="결제할 인물">
-            <button type="button" data-who="same" aria-pressed="false">본인</button>
-            <button type="button" data-who="self" aria-pressed="false">안경 쓴 본인</button>
-            <button type="button" data-who="friend" aria-pressed="true">닮은 친구</button>
+          <div class="appearance">
+            <div class="person-options" role="group" aria-label="결제할 인물">
+              <button type="button" data-who="same" aria-pressed="false">본인</button>
+              <button type="button" data-who="self" aria-pressed="false">안경 쓴 본인</button>
+              <button type="button" data-who="friend" aria-pressed="true">친구</button>
+            </div>
+            <select id="expression" aria-label="결제할 얼굴의 표정">
+              <option value="normal">기본 표정</option>
+              <option value="happy">웃는 표정</option>
+              <option value="surprise">놀란 표정</option>
+            </select>
           </div>
           <div class="wallet row">
             <span><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9V7a2 2 0 0 0-2-2H5a3 3 0 0 1 0-3h11v3M3 4v14a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2v-3"/><rect x="14" y="10" width="8" height="6" rx="2"/><path d="M17 13h.3"/></svg><span id="wallet-name"></span>의 가상 포인트</span>
@@ -92,8 +103,8 @@
           </div>
           <div class="row score" aria-live="polite" aria-atomic="true"><span>AI가 계산한 유사도</span><strong id="score"></strong></div>
           <div class="row threshold"><label for="threshold">인증 기준</label><output id="cut" for="threshold"></output></div>
-          <input id="threshold" type="range" min="50" max="100" value="80" step="1">
-          <div class="limits" aria-hidden="true"><span>50점</span><span>100점</span></div>
+          <input id="threshold" type="range" min="0" max="100" value="80" step="1">
+          <div class="limits" aria-hidden="true"><span>0점</span><span>100점</span></div>
           <div id="decision" role="status" aria-live="polite" aria-atomic="true">
             <strong id="outcome"></strong><p id="reason"></p>
           </div>
@@ -122,7 +133,8 @@
           </div>
         </div>
         <p>막대 하나가 특징값 하나예요. 두 줄의 막대가 비슷할수록 유사도가 높아요. 점수는 본인일 확률을 뜻하지 않아요.</p>
-        <p>AI는 가상 인물 256명의 그림 1,536장을 보며 안경을 쓰거나 표정이 달라져도 같은 인물의 특징이 비슷해지도록 학습했어요. 하늘과 보리의 그림은 학습에 쓰지 않았어요.</p>
+        <p>AI는 가상 인물 256명의 그림 1,536장을 보며 안경을 쓰거나 표정이 달라져도 같은 인물의 특징이 비슷해지도록 학습했어요.</p>
+        <p>얼굴 선택 창의 ‘학습한 얼굴’은 이때 사용한 256명이에요. 하늘과 보리를 포함한 ‘새 얼굴’ 16명은 학습에 쓰지 않았어요. 처음 보는 얼굴도 잘 구별할까요?</p>
       </details>
       <details id="answer">
         <summary>안경 쓴 본인은 통과하고 친구는 거절되는 기준은 몇 점일까요?</summary>
@@ -135,5 +147,24 @@
       <a href="licenses.html#payment">AI 모델과 소스코드</a>
     </div>
   </main>
+  <dialog id="picker" aria-labelledby="picker-title" aria-describedby="picker-note">
+    <div class="row picker-top">
+      <h2 id="picker-title">인물 고르기</h2>
+      <button type="button" id="dismiss" aria-label="닫기" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16L16 4"/></svg>
+      </button>
+    </div>
+    <div class="kinds" role="group" aria-label="얼굴 목록">
+      <button type="button" id="new-faces" aria-pressed="true">새 얼굴 <span>16명</span></button>
+      <button type="button" id="trained-faces" aria-pressed="false">학습한 얼굴 <span>256명</span></button>
+    </div>
+    <p id="picker-note" aria-live="polite"></p>
+    <div id="portraits" role="group" aria-label="가상 인물"></div>
+    <div id="pages" class="row" hidden>
+      <button type="button" id="previous">이전</button>
+      <select id="section" aria-label="학습한 얼굴 번호 범위"></select>
+      <button type="button" id="next">다음</button>
+    </div>
+  </dialog>
 </body>
 </html>

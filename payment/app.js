@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { checkout, customer, moods, people, preview, products, roles, start } from './simulation.js?v=2';
+import { checkout, customer, moods, preview, products, roles, selectPerson, start } from './simulation.js?v=3';
+import { people } from './catalog.js';
+import { setupPicker } from './picker.js';
 
 const byId = id => document.getElementById(id);
 const owner = byId('owner');
+const payer = byId('payer');
 const item = byId('item');
 const expression = byId('expression');
 const threshold = byId('threshold');
@@ -23,13 +26,13 @@ function describe(attempt, completed) {
   const { approved, mistake, outcome, price, owner } = attempt;
   let message;
   if (approved) {
-    message = mistake ? '닮은 친구가 본인으로 잘못 인증됐어요.' : '본인의 유사도가 인증 기준을 충족했어요.';
+    message = mistake ? '친구가 본인으로 잘못 인증됐어요.' : '본인의 유사도가 인증 기준을 충족했어요.';
   } else {
     message = mistake ? '기준이 높아서 본인도 인증을 통과하지 못했어요.' : '친구의 유사도가 인증 기준보다 낮아요.';
   }
   if (outcome === 'insufficient') return message + ' 잔액이 부족해요. 상품을 바꾸거나 처음부터 다시 시작해 보세요.';
   if (!completed) return message;
-  return message + (approved ? ' ' + people[owner] + '의 지갑에서 ' + points(price) + '를 썼어요.' : ' 포인트는 그대로예요.');
+  return message + (approved ? ' ' + people[owner] + '의 지갑에서 ' + amounts.format(price) + '포인트를 썼어요.' : ' 포인트는 그대로예요.');
 }
 
 function history() {
@@ -38,14 +41,14 @@ function history() {
   if (panel.hidden) panel.open = false;
   panel.querySelector('summary').textContent = '최근 결제 기록 (' + state.history.length + '건)';
   byId('history').replaceChildren(...state.history.map(attempt => {
-    const { owner, who, mood, item, threshold, score, outcome, price, mistake } = attempt;
+    const { owner, person, who, mood, item, threshold, score, outcome, price, mistake } = attempt;
     const entry = document.createElement('li');
     const context = document.createElement('div');
     const comparison = document.createElement('span');
     const result = document.createElement('strong');
-    const whoPaid = roles[who] + ' (' + moods[mood] + ')';
-    context.textContent = people[owner] + '의 지갑에서 ' + products[item] + ' 결제 시도';
-    comparison.textContent = whoPaid + ', 유사도 ' + score + '점, 인증 기준 ' + threshold + '점';
+    context.textContent = people[owner] + '의 지갑으로 ' + products[item] + ' 결제 시도';
+    comparison.textContent = people[person] + ' (' + roles[who] + ', ' + moods[mood] + '), 유사도 ' +
+      score + '점, 인증 기준 ' + threshold + '점';
     context.append(comparison);
     result.textContent = titles[outcome][1] + (outcome === 'paid' ? '  −' + points(price) : '  0 P');
     entry.dataset.warning = String(mistake || outcome === 'insufficient');
@@ -58,7 +61,11 @@ function render() {
   // Keep the last decision visible even if that purchase spent the remaining points.
   const attempt = showingReceipt ? state.history[0] : preview(state, score);
   const { price, mistake, outcome } = attempt;
-  owner.value = state.owner;
+  const name = people[customer(state)];
+  byId('owner-name').textContent = people[state.owner];
+  byId('payer-name').textContent = name;
+  owner.setAttribute('aria-label', '등록할 얼굴 고르기, 현재 ' + people[state.owner]);
+  payer.setAttribute('aria-label', '결제할 얼굴 고르기, 현재 ' + name + ' (' + roles[state.who] + ')');
   item.value = state.item;
   threshold.value = String(state.threshold);
   expression.value = state.mood;
@@ -88,11 +95,7 @@ function fail() {
 function change(options) {
   state = { ...state, ...options };
   showingReceipt = false;
-  if ('owner' in options || 'who' in options || 'mood' in options) {
-    const name = people[customer(state.owner, state.who)];
-    for (const option of expression.options) option.textContent = name + ' (' + moods[option.value] + ')';
-    byId('registered').setAttribute('aria-label', '등록한 얼굴 ' + people[state.owner]);
-    byId('customer').setAttribute('aria-label', roles[state.who] + ' ' + name + ', ' + moods[state.mood] + ' 표정');
+  if ('owner' in options || 'friend' in options || 'who' in options || 'mood' in options) {
     try {
       score = analyze(state);
     } catch {
@@ -111,12 +114,12 @@ function reset() {
 
 async function setup() {
   byId('loading').hidden = false;
-  ({ analyze } = await import('./analysis.js'));
-  for (const [id, name] of Object.entries(people)) owner.add(new Option(name, id));
+  ({ analyze } = await import('./analysis.js?v=3'));
+  const openPicker = setupPicker((slot, id) => change(selectPerson(state, slot, id)));
   for (const [id, name] of Object.entries(products)) item.add(new Option(name, id));
-  for (const [id, name] of Object.entries(moods)) expression.add(new Option(name, id));
   for (const role of roleButtons) role.addEventListener('click', () => change({ who: role.dataset.who }));
-  owner.addEventListener('change', () => change({ owner: owner.value }));
+  owner.addEventListener('click', () => openPicker('owner', state.owner));
+  payer.addEventListener('click', () => openPicker('payer', customer(state)));
   expression.addEventListener('change', () => change({ mood: expression.value }));
   item.addEventListener('change', () => change({ item: item.value }));
   threshold.addEventListener('input', () => change({ threshold: threshold.valueAsNumber }));
