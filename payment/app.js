@@ -1,11 +1,13 @@
-import { checkout, people, preview, products, start } from './simulation.js';
+// SPDX-License-Identifier: AGPL-3.0-only
+import { checkout, customer, moods, people, preview, products, roles, start } from './simulation.js?v=2';
 
 const byId = id => document.getElementById(id);
 const owner = byId('owner');
 const item = byId('item');
+const expression = byId('expression');
 const threshold = byId('threshold');
 const pay = byId('pay');
-const roles = document.querySelectorAll('[data-who]');
+const roleButtons = document.querySelectorAll('[data-who]');
 const amounts = new Intl.NumberFormat('ko-KR');
 const points = n => amounts.format(n) + ' P';
 const titles = {
@@ -13,6 +15,7 @@ const titles = {
   rejected: ['거절 예상', '결제 거절'],
   insufficient: ['포인트 부족', '포인트 부족으로 결제 실패']
 };
+let analyze, score;
 let state = start();
 let showingReceipt = false;
 
@@ -35,14 +38,14 @@ function history() {
   if (panel.hidden) panel.open = false;
   panel.querySelector('summary').textContent = '최근 결제 기록 (' + state.history.length + '건)';
   byId('history').replaceChildren(...state.history.map(attempt => {
-    const { owner, who, item, threshold, score, outcome, price, mistake } = attempt;
+    const { owner, who, mood, item, threshold, score, outcome, price, mistake } = attempt;
     const entry = document.createElement('li');
     const context = document.createElement('div');
     const comparison = document.createElement('span');
     const result = document.createElement('strong');
-    const whoPaid = who === 'self' ? '안경 쓴 본인' : '닮은 친구';
+    const whoPaid = roles[who] + ' (' + moods[mood] + ')';
     context.textContent = people[owner] + '의 지갑에서 ' + products[item] + ' 결제 시도';
-    comparison.textContent = whoPaid + '의 유사도 ' + score + '점, 인증 기준 ' + threshold + '점';
+    comparison.textContent = whoPaid + ', 유사도 ' + score + '점, 인증 기준 ' + threshold + '점';
     context.append(comparison);
     result.textContent = titles[outcome][1] + (outcome === 'paid' ? '  −' + points(price) : '  0 P');
     entry.dataset.warning = String(mistake || outcome === 'insufficient');
@@ -53,21 +56,18 @@ function history() {
 
 function render() {
   // Keep the last decision visible even if that purchase spent the remaining points.
-  const attempt = showingReceipt ? state.history[0] : preview(state);
-  const { person, score, price, mistake, outcome } = attempt;
+  const attempt = showingReceipt ? state.history[0] : preview(state, score);
+  const { price, mistake, outcome } = attempt;
   owner.value = state.owner;
   item.value = state.item;
   threshold.value = String(state.threshold);
-  byId('registered').setAttribute('href', '#face-' + state.owner);
-  byId('customer').setAttribute('href', '#face-' + person);
-  byId('glasses').setAttribute('visibility', state.who === 'self' ? 'visible' : 'hidden');
-  byId('customer-name').textContent = people[person];
-  for (const role of roles) role.setAttribute('aria-pressed', String(role.dataset.who === state.who));
+  expression.value = state.mood;
+  for (const role of roleButtons) role.setAttribute('aria-pressed', String(role.dataset.who === state.who));
   byId('wallet-name').textContent = people[state.owner];
   byId('balance').textContent = points(state.balances[state.owner]);
   byId('product-image').setAttribute('href', '#item-' + state.item);
   byId('price').textContent = points(price);
-  byId('score').textContent = score + '점';
+  byId('score').textContent = attempt.score + '점';
   byId('cut').value = state.threshold + '점 이상';
   threshold.setAttribute('aria-valuetext', byId('cut').value);
   byId('decision').dataset.warning = String(mistake || outcome === 'insufficient');
@@ -77,9 +77,28 @@ function render() {
   pay.textContent = showingReceipt ? '다시 실험하기' : '모의 결제하기';
 }
 
+function fail() {
+  score = undefined;
+  byId('loading').hidden = byId('experiment').hidden = byId('questions').hidden = true;
+  byId('restart').hidden = true;
+  byId('unavailable').hidden = false;
+  pay.disabled = true;
+}
+
 function change(options) {
   state = { ...state, ...options };
   showingReceipt = false;
+  if ('owner' in options || 'who' in options || 'mood' in options) {
+    const name = people[customer(state.owner, state.who)];
+    for (const option of expression.options) option.textContent = name + ' (' + moods[option.value] + ')';
+    byId('registered').setAttribute('aria-label', '등록한 얼굴 ' + people[state.owner]);
+    byId('customer').setAttribute('aria-label', roles[state.who] + ' ' + name + ', ' + moods[state.mood] + ' 표정');
+    try {
+      score = analyze(state);
+    } catch {
+      return fail();
+    }
+  }
   render();
 }
 
@@ -90,22 +109,31 @@ function reset() {
   byId('principle').open = false;
 }
 
-for (const [id, name] of Object.entries(people)) owner.add(new Option(name, id));
-for (const [id, name] of Object.entries(products)) item.add(new Option(name, id));
-for (const role of roles) role.addEventListener('click', () => change({ who: role.dataset.who }));
-owner.addEventListener('change', () => change({ owner: owner.value }));
-item.addEventListener('change', () => change({ item: item.value }));
-threshold.addEventListener('input', () => change({ threshold: threshold.valueAsNumber }));
-pay.addEventListener('click', () => {
-  if (!showingReceipt) {
-    state = checkout(state);
-    history();
-  }
-  showingReceipt = !showingReceipt;
-  render();
-});
-byId('restart').addEventListener('click', reset);
-window.addEventListener('pageshow', event => { if (event.persisted) reset(); });
-reset();
-byId('experiment').hidden = false;
-byId('restart').hidden = false;
+async function setup() {
+  byId('loading').hidden = false;
+  ({ analyze } = await import('./analysis.js'));
+  for (const [id, name] of Object.entries(people)) owner.add(new Option(name, id));
+  for (const [id, name] of Object.entries(products)) item.add(new Option(name, id));
+  for (const [id, name] of Object.entries(moods)) expression.add(new Option(name, id));
+  for (const role of roleButtons) role.addEventListener('click', () => change({ who: role.dataset.who }));
+  owner.addEventListener('change', () => change({ owner: owner.value }));
+  expression.addEventListener('change', () => change({ mood: expression.value }));
+  item.addEventListener('change', () => change({ item: item.value }));
+  threshold.addEventListener('input', () => change({ threshold: threshold.valueAsNumber }));
+  pay.addEventListener('click', () => {
+    if (!showingReceipt) {
+      state = checkout(state, score);
+      history();
+    }
+    showingReceipt = !showingReceipt;
+    render();
+  });
+  byId('restart').addEventListener('click', reset);
+  window.addEventListener('pageshow', event => { if (event.persisted) reset(); });
+  reset();
+  if (score === undefined) return;
+  byId('loading').hidden = true;
+  for (const id of ['experiment','questions','restart']) byId(id).hidden = false;
+}
+
+setup().catch(fail);
