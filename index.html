@@ -18,9 +18,30 @@
       .home-intro p { margin: .75rem 0; color: #506460; line-height: 1.65; }
       .home-intro nav { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; }
       .home-intro a { color: #175b4d; text-decoration: underline; text-underline-offset: .2em; }
+      .everyday-ai { display: flex; align-items: center; gap: 1.25rem; max-width: 78rem; box-sizing: border-box;
+        margin: 1.65rem auto 0; padding: 1.3rem 1.5rem; border-radius: .95rem; border: 1px solid #c4dbcc;
+        background: #e7f2e9; color: #164f47; word-break: keep-all; }
+      .everyday-ai img { width: 3.8rem; height: auto; flex: none; }
+      .everyday-ai h2 { margin: 0; font-size: 1.25rem; font-weight: 750; line-height: 1.4; letter-spacing: -.035em; }
+      .everyday-ai p { margin: .25rem 0 0; color: #425e55; line-height: 1.6; text-wrap: balance; }
+      .everyday-ai a { display: inline-flex; justify-content: center; align-items: center; gap: .9rem; flex: none;
+        margin-left: auto; background: #164f47; color: white; padding: .85rem 1.3rem; border-radius: .7rem;
+        text-decoration: none; font-weight: 650; line-height: 1.4; }
+      .everyday-ai a:hover { background: #103f38; }
+      .everyday-ai a:focus-visible { outline: 3px solid #28735c; outline-offset: 4px; }
+      @media (min-width: 58.01rem) and (max-height: 46rem) {
+        .home-intro { margin-bottom: 1rem; }
+        .home-intro p { margin: .5rem 0; text-wrap: pretty; }
+        .everyday-ai { margin-top: 1rem; padding-block: .75rem; }
+      }
+      @media (max-width: 45rem) {
+        .everyday-ai { display: grid; grid-template-columns: auto 1fr; gap: .9rem; padding: 1rem; }
+        .everyday-ai img { width: 3rem; }
+        .everyday-ai a { grid-column: 1/-1; margin: 0; }
+      }
       lml-app:not(:defined) { padding: 2rem max(1.25rem, 4vw); }
     </style>
-    <script type="module" crossorigin src="./assets/index-DfP-GMQ8.js"></script>
+    <script type="module" crossorigin src="./assets/index-BZWoKcae.js"></script>
     <meta name="google-site-verification" content="pIS2Qbg-Ww6OFKiyYR4LNjD204rDV6uSbASALe9HTW8">
   </head>
   <body>
@@ -34,6 +55,16 @@
         </nav>
         <noscript><p>학습과 예측을 시작하려면 브라우저에서 자바스크립트를 켜세요.</p></noscript>
       </header>
+      <section class="everyday-ai" slot="home-activities" aria-labelledby="everyday-ai-title">
+        <img src="images/classroom-shop.svg" width="60" height="60" alt="">
+        <div>
+          <h2 id="everyday-ai-title">생활 속 AI</h2>
+          <p>나와 닮은 친구가 매점에서 내 포인트로 결제할 수 있을까요?</p>
+        </div>
+        <a href="face-pay.html">얼굴 결제 체험하기
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </a>
+      </section>
     </lml-app>
   </body>
 </html>
