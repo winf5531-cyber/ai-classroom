@@ -8,8 +8,8 @@ export const historyLimit = 6;
 
 export function start() {
   return {
-    owner: 'haneul',
-    friend: 'bori',
+    owner: 'saebom',
+    friend: 'narae',
     who: 'friend',
     mood: 'normal',
     item: 'milk',

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { checkout, customer, moods, preview, products, roles, selectPerson, start } from './simulation.js?v=3';
+import { checkout, customer, moods, preview, products, roles, selectPerson, start } from './simulation.js?v=4';
 import { people } from './catalog.js';
 import { setupPicker } from './picker.js';
 
@@ -26,7 +26,11 @@ function describe(attempt, completed) {
   const { approved, mistake, outcome, price, owner } = attempt;
   let message;
   if (approved) {
-    message = mistake ? '친구가 본인으로 잘못 인증됐어요.' : '본인의 유사도가 인증 기준을 충족했어요.';
+    if (mistake) {
+      message = completed ? '친구가 본인으로 잘못 인증됐어요.' : '친구의 얼굴도 인증 기준을 통과할 수 있어요.';
+    } else {
+      message = '본인의 유사도가 인증 기준을 충족했어요.';
+    }
   } else {
     message = mistake ? '기준이 높아서 본인도 인증을 통과하지 못했어요.' : '친구의 유사도가 인증 기준보다 낮아요.';
   }
@@ -114,7 +118,7 @@ function reset() {
 
 async function setup() {
   byId('loading').hidden = false;
-  ({ analyze } = await import('./analysis.js?v=3'));
+  ({ analyze } = await import('./analysis.js?v=4'));
   const openPicker = setupPicker((slot, id) => change(selectPerson(state, slot, id)));
   for (const [id, name] of Object.entries(products)) item.add(new Option(name, id));
   for (const role of roleButtons) role.addEventListener('click', () => change({ who: role.dataset.who }));

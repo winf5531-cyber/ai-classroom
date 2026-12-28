@@ -3,7 +3,7 @@ import { compare, side } from './network.js';
 import { model } from './portrait-weights.js';
 import { drawPortrait } from './portraits.js?v=3';
 import { portraits, people } from './catalog.js';
-import { customer, moods, targetRange } from './simulation.js?v=3';
+import { customer, moods, targetRange } from './simulation.js?v=4';
 
 function showFeatures(prefix, pixels, values) {
   const image = document.getElementById(prefix + '-image').getContext('2d');
