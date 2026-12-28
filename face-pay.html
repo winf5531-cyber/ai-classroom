@@ -9,8 +9,8 @@
   <meta name="description" content="가상 얼굴 그림으로 학습한 AI가 브라우저에서 두 얼굴의 유사도를 계산합니다. 카메라 없이 표정과 인증 기준을 바꿔 보고, 본인이 거절되거나 친구가 승인되는 이유를 알아보세요.">
   <link rel="canonical" href="https://xn--ai-s05j7fz88f.kr/face-pay.html">
   <link rel="icon" href="images/classroom-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="payment/style.css?v=3">
-  <script type="module" src="payment/app.js?v=4"></script>
+  <link rel="stylesheet" href="payment/style.css?v=5">
+  <script type="module" src="payment/app.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -53,9 +53,9 @@
   </header>
   <main id="main" class="wrap">
     <h1>얼굴 결제 체험</h1>
-    <p class="intro">먼저 ‘모의 결제하기’를 눌러 보세요. 누구의 포인트가 줄어들까요? 얼굴을 누르면 다른 인물로 바꿀 수 있어요.</p>
+    <p class="intro">결제가 될지 먼저 예상하고 ‘모의 결제하기’를 눌러 보세요. 얼굴을 누르면 다른 인물로 바꿀 수 있어요.</p>
     <noscript><p>체험을 시작하려면 브라우저에서 자바스크립트를 켜세요.</p></noscript>
-    <p id="loading" role="status" hidden>AI가 두 얼굴을 비교하고 있어요.</p>
+    <p id="loading" role="status" hidden>얼굴 결제 체험을 준비하고 있어요.</p>
     <p id="unavailable" role="alert" hidden>얼굴 그림을 분석할 수 없어 체험을 멈췄어요. <a href="face-pay.html">다시 불러오기</a></p>
     <div id="experiment" hidden>
       <div class="panels">
@@ -101,12 +101,25 @@
             </div>
             <strong id="price"></strong>
           </div>
-          <div class="row score" aria-live="polite" aria-atomic="true"><span>AI가 계산한 유사도</span><strong id="score"></strong></div>
+          <div class="row score" aria-live="polite" aria-atomic="true">
+            <span>얼굴 유사도</span>
+            <span id="score-pending">
+              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+              결제 후 공개
+            </span>
+            <strong id="score" hidden></strong>
+          </div>
           <div class="row threshold"><label for="threshold">인증 기준</label><output id="cut" for="threshold"></output></div>
           <input id="threshold" type="range" min="0" max="100" value="80" step="1">
           <div class="limits" aria-hidden="true"><span>0점</span><span>100점</span></div>
-          <div id="decision" role="status" aria-live="polite" aria-atomic="true">
-            <strong id="outcome"></strong><p id="reason"></p>
+          <div id="prompt" class="message">
+            <strong>AI는 같은 사람으로 볼까요?</strong>
+            <p>얼굴 유사도가 인증 기준 이상이면 본인으로 판단해요.</p>
+          </div>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <div id="decision" class="message" hidden>
+              <strong id="outcome"></strong><p id="reason"></p>
+            </div>
           </div>
           <button type="button" id="pay">모의 결제하기</button>
         </section>
@@ -120,25 +133,28 @@
       <details id="principle">
         <summary>AI는 두 얼굴을 어떻게 비교할까요?</summary>
         <p>옷과 배경을 빼고 얼굴을 가로 20칸, 세로 20칸의 흑백 그림으로 줄여요. 신경망은 각 그림에서 특징값 16개를 뽑아요.</p>
-        <div class="features">
-          <div class="feature-row">
-            <strong>등록한 얼굴</strong>
-            <canvas id="left-image" width="20" height="20" role="img" aria-label="등록한 얼굴의 흑백 그림"></canvas>
-            <canvas id="left-graph" width="508" height="96" role="img" aria-label="등록한 얼굴의 특징값"></canvas>
+        <div id="features" hidden>
+          <div class="features">
+            <div class="feature-row">
+              <strong>등록한 얼굴</strong>
+              <canvas id="left-image" width="20" height="20" role="img" aria-label="등록한 얼굴의 흑백 그림"></canvas>
+              <canvas id="left-graph" width="508" height="96" role="img" aria-label="등록한 얼굴의 특징값"></canvas>
+            </div>
+            <div class="feature-row">
+              <strong>결제할 얼굴</strong>
+              <canvas id="right-image" width="20" height="20" role="img" aria-label="결제할 얼굴의 흑백 그림"></canvas>
+              <canvas id="right-graph" width="508" height="96" role="img" aria-label="결제할 얼굴의 특징값"></canvas>
+            </div>
           </div>
-          <div class="feature-row">
-            <strong>결제할 얼굴</strong>
-            <canvas id="right-image" width="20" height="20" role="img" aria-label="결제할 얼굴의 흑백 그림"></canvas>
-            <canvas id="right-graph" width="508" height="96" role="img" aria-label="결제할 얼굴의 특징값"></canvas>
-          </div>
+          <p>막대 하나가 특징값 하나예요. 두 줄의 막대가 비슷할수록 유사도가 높아요. 점수는 본인일 확률을 뜻하지 않아요.</p>
         </div>
-        <p>막대 하나가 특징값 하나예요. 두 줄의 막대가 비슷할수록 유사도가 높아요. 점수는 본인일 확률을 뜻하지 않아요.</p>
         <p>AI는 가상 인물 256명의 그림 1,536장을 보며 안경을 쓰거나 표정이 달라져도 같은 인물의 특징이 비슷해지도록 학습했어요.</p>
         <p>얼굴 선택 창의 ‘학습한 얼굴’은 이때 사용한 256명이에요. 새봄과 나래를 포함한 ‘새 얼굴’ 16명은 학습에 쓰지 않았어요. 처음 보는 얼굴도 잘 구별할까요?</p>
       </details>
       <details id="answer">
         <summary>안경 쓴 본인은 통과하고 친구는 거절되는 기준은 몇 점일까요?</summary>
-        <p id="range-explanation"></p>
+        <p id="range-hint">표정은 그대로 두고 ‘친구’와 ‘안경 쓴 본인’으로 한 번씩 모의 결제를 해 보세요. 최근 결제 기록에 두 점수가 모두 있으면 결제 직후에 비교할 수 있어요.</p>
+        <p id="range-explanation" hidden></p>
         <p>유사도가 인증 기준과 같거나 높으면 인증을 통과해요. 기준을 너무 낮추면 친구가 내 포인트를 쓸 수 있고, 너무 높이면 나도 거절될 수 있어요.</p>
       </details>
     </section>

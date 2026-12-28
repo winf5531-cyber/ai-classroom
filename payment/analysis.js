@@ -2,8 +2,8 @@
 import { compare, side } from './network.js';
 import { model } from './portrait-weights.js';
 import { drawPortrait } from './portraits.js?v=3';
-import { portraits, people } from './catalog.js';
-import { customer, moods, targetRange } from './simulation.js?v=4';
+import { portraits } from './catalog.js';
+import { customer } from './simulation.js?v=5';
 
 function showFeatures(prefix, pixels, values) {
   const image = document.getElementById(prefix + '-image').getContext('2d');
@@ -26,36 +26,28 @@ function showFeatures(prefix, pixels, values) {
   graph.setAttribute('aria-label', label + '의 특징값 ' + Array.from(values, v => v.toFixed(2)).join(', '));
 }
 
-function drawCustomer(canvas, state) {
-  return drawPortrait(canvas, portraits[customer(state)], state.who === 'self', state.mood);
+export function drawFaces(state) {
+  const registered = drawPortrait(document.getElementById('registered'), portraits[state.owner]);
+  const current = drawPortrait(document.getElementById('customer'), portraits[customer(state)],
+    state.who === 'self', state.mood);
+  return { registered, current };
 }
 
-export function analyze(state) {
-  const { owner, who, mood } = state;
-  const registered = drawPortrait(document.getElementById('registered'), portraits[owner]);
-  const current = drawCustomer(document.getElementById('customer'), state);
-  // Only the two rendered grayscale images and shared learned weights enter the network.
+// Compare only the two displayed faces and only when the learner submits payment.
+export function analyze({ registered, current }) {
   const { left, right, score } = compare(registered, current, model);
   showFeatures('left', registered, left);
   showFeatures('right', current, right);
-
-  // The lesson hint must follow the selected expression and the actual model too.
-  const extra = document.createElement('canvas');
-  function measure(role) {
-    if (role === who) return score;
-    const pixels = drawCustomer(extra, { ...state, who:role });
-    return compare(registered, pixels, model).score;
-  }
-  const friend = measure('friend');
-  const self = measure('self');
-  const range = targetRange(friend, self);
-  const condition = moods[mood] + ' 표정에서 친구(' + people[state.friend] + ')는 ' + friend +
-    '점, 안경 쓴 본인(' + people[owner] + ')은 ' + self + '점이에요. ';
-  let answer = '두 사람을 구분할 수 있는 인증 기준이 없어요. 다른 친구나 표정으로 비교해 보세요.';
-  if (range) {
-    const [low, high] = range;
-    answer = low === high ? low + '점으로 맞춰 보세요.' : '인증 기준을 ' + low + '점 이상 ' + high + '점 이하로 맞춰 보세요.';
-  }
-  document.getElementById('range-explanation').textContent = condition + answer;
   return score;
+}
+
+export function clearFeatures() {
+  for (const prefix of ['left','right']) {
+    for (const type of ['image','graph']) {
+      const canvas = document.getElementById(prefix + '-' + type);
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    }
+    const label = prefix === 'left' ? '등록한 얼굴' : '결제할 얼굴';
+    document.getElementById(prefix + '-graph').setAttribute('aria-label', label + '의 특징값');
+  }
 }

@@ -84,14 +84,19 @@ select {
 .item { padding-bottom: 1rem; border-bottom: 1px solid #dfebe4; }
 .item > div { gap: .6rem; }
 #item { font-size: 1.07rem; color: var(--ink); }
-.score { margin: 1rem 0 .55rem; }
+.score { min-height: 1.86rem; margin: 1rem 0 .55rem; }
+#score-pending { display: inline-flex; align-items: center; gap: .32rem; font-size: .94rem; font-weight: 600; color: var(--sub); }
+#score-pending svg { fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; }
 .threshold { margin-bottom: .25rem; }
 #threshold { width: 100%; margin: 0; height: 2rem; accent-color: var(--brand); }
 .limits { display: flex; justify-content: space-between; color: var(--sub); font-size: .8rem; line-height: 1.35; }
-#decision { margin: 1rem 0; padding: .95rem 1.1rem; border-radius: .75rem; color: #145b44; background: var(--soft); }
+.message { margin: 1rem 0; padding: .95rem 1.1rem; border-radius: .75rem; }
+#prompt { background: #f2f5f6; color: #283d49; }
+#prompt p { color: #415764; }
+#decision { color: #145b44; background: var(--soft); }
 #decision[data-warning=true] { background: #fff2e8; color: #913d18; }
-#outcome { font-size: 1.1rem; font-weight: 750; }
-#reason { margin-top: .25rem; font-size: .94rem; line-height: 1.6; text-wrap: pretty; }
+.message strong { font-size: 1.1rem; font-weight: 750; }
+.message p { margin-top: .25rem; font-size: .94rem; line-height: 1.6; text-wrap: pretty; }
 #pay { margin-top: auto; padding: .8rem 1.2rem; color: white; background: var(--brand); border: 1px solid var(--brand); font-size: 1.04rem; }
 #pay:hover { background: #0d4039; }
 #pay[data-done=true] { background: white; color: var(--brand); }

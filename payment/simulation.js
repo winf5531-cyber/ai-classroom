@@ -35,6 +35,14 @@ export function selectPerson(state, slot, id) {
   return { ...state, friend:id, who:'friend' };
 }
 
+// A hint can compare only scores the learner has already seen for this pair and expression.
+export function pairedScores({ owner, friend, mood, history }) {
+  const recent = history.filter(attempt => attempt.owner === owner && attempt.mood === mood);
+  const other = recent.find(attempt => attempt.who === 'friend' && attempt.person === friend);
+  const self = recent.find(attempt => attempt.who === 'self');
+  return other && self ? { friend:other.score, self:self.score } : null;
+}
+
 // The slider uses integer thresholds, but a model score may have a fractional part.
 export function targetRange(friend, self) {
   const first = Math.floor(friend) + 1;
