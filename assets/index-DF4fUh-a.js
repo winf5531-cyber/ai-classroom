@@ -426,6 +426,7 @@ var TE=Object.defineProperty;var j1=n=>{throw TypeError(n)};var _E=(n,e,t)=>e in
         <div class="links">
           <a href=${b2} target="_blank" rel="noopener noreferrer">${F("Original project",{id:"class-upstream"})}</a>
           <a href=${mr("licenses.html")}>${F("Source code and licenses",{id:"class-licenses"})}</a>
+          <slot></slot>
         </div>
         <p lang="en">LearningML® © 2024 Juan David Rodríguez García</p>
       </footer>
@@ -28164,7 +28165,7 @@ If it declares any Font Awesome CSS pseudo-elements, they will not be rendered a
             ></model-playground>
         </div>`}backToEditorFromPlayground(){this.page="model-editor",this.requestUpdate()}footerCopyrigthTemplate(){return le`
         <div class="container is-fluid mb-2">
-            <footer-copyright></footer-copyright>
+            <footer-copyright><slot name="home-tools"></slot></footer-copyright>
         </div>
         `}footerSponsorsTemplate(){return le`
         <div class="container is-fluid mb-2">
