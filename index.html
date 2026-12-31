@@ -18,7 +18,7 @@
       .home-intro p { margin: .75rem 0; color: #506460; line-height: 1.65; }
       .home-intro nav { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; }
       .home-intro a, a[slot="home-tools"] { color: #175b4d; text-decoration: underline; text-underline-offset: .2em; }
-      .everyday-ai { display: grid; grid-template-columns: 1fr 1fr; gap: 1.05rem; max-width: 78rem; margin: 1.65rem auto 0; }
+      .everyday-ai { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.05rem; max-width: 78rem; margin: 1.65rem auto 0; }
       .everyday-ai a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
         padding: 1.25rem; border-radius: .95rem; border: 1px solid #c4dbcc; background: #e7f2e9;
         color: #164f47; text-decoration: none; word-break: keep-all; }
@@ -34,6 +34,14 @@
         .home-intro p { margin: .5rem 0; text-wrap: pretty; }
         .everyday-ai { margin-top: 1rem; }
         .everyday-ai a { padding-block: .75rem; }
+      }
+      @media (min-width: 58.01rem) and (max-width: 75rem) {
+        .everyday-ai { gap: .75rem; }
+        .everyday-ai a { gap: .65rem; padding-inline: .85rem; }
+        .everyday-ai img { width: 2.75rem; }
+        .everyday-ai h2 { font-size: 1.1rem; }
+        .everyday-ai p { font-size: .94rem; }
+        .everyday-ai svg { padding: .4rem; }
       }
       @media (max-width: 58rem) {
         .everyday-ai { grid-template-columns: 1fr; gap: .8rem; }
@@ -75,6 +83,14 @@
           <div>
             <h2 id="studio-title">3D 인체 스튜디오</h2>
             <p id="studio-info">사진 한 장으로 움직이는 3D 얼굴을 만들어 보세요.</p>
+          </div>
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a href="/mosaic/" aria-labelledby="mosaic-title" aria-describedby="mosaic-info">
+          <img src="images/classroom-mosaic.svg" width="60" height="60" alt="">
+          <div>
+            <h2 id="mosaic-title">얼굴 모자이크</h2>
+            <p id="mosaic-info">사진 속 얼굴을 모두 가리거나 등록한 사람만 가려 보세요.</p>
           </div>
           <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
         </a>
