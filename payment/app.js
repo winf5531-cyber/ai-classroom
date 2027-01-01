@@ -336,9 +336,7 @@ function reset() {
 async function setup(useWebcam) {
   byId('mode-picker').hidden = true;
   byId('loading').hidden = false;
-  const back = document.querySelector('nav .active');
-  back.textContent = '방식 변경';
-  back.removeAttribute('aria-current');
+  byId('change-mode').hidden = false;
   if (useWebcam) {
     const {createCamera} = await import('./camera.js?v=5');
     camera = createCamera({

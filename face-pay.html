@@ -10,8 +10,8 @@
   <meta name="description" content="제공된 그림이나 내 얼굴로 모의 결제를 해 보세요. 두 얼굴의 유사도와 인증 기준에 따라 결제 결과가 어떻게 달라지는지 비교할 수 있습니다.">
   <link rel="canonical" href="https://xn--ai-s05j7fz88f.kr/face-pay.html">
   <link rel="icon" href="images/classroom-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="payment/style.css?v=16">
-  <script type="module" src="payment/app.js?v=15"></script>
+  <link rel="stylesheet" href="payment/style.css?v=17">
+  <script type="module" src="payment/app.js?v=16"></script>
   <script defer src="feedback/entry.js?v=1"></script>
 </head>
 <body>
@@ -89,8 +89,7 @@
   <header class="topbar">
     <nav class="wrap" aria-label="AI 학습실 이동">
       <a class="brand" href="./"><img src="images/classroom-mark.svg" width="36" height="36" alt="">AI 학습실</a>
-      <a class="home" href="./" aria-label="홈으로">홈</a>
-      <a class="active" href="face-pay.html" aria-current="page">얼굴 결제</a>
+      <a id="change-mode" href="face-pay.html" hidden>방식 변경</a>
       <button type="button" id="sound" aria-label="결제 효과음" aria-pressed="true" title="결제 효과음 끄기" hidden>
         <svg class="icon" aria-hidden="true"><use href="#sound-on"/></svg>
       </button>

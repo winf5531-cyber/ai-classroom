@@ -30,19 +30,17 @@ button:active { transform: translateY(1px); }
 .wrap { width: var(--classroom-width); margin-inline: auto; }
 .topbar { background: white; border-bottom: 1px solid var(--rule); }
 nav, nav a, #restart, .row, .item > div, .wallet > span, #watch, #pay { display: flex; align-items: center; }
-nav { gap: 1.55rem; min-height: 4.25rem; }
-nav a { align-self: stretch; font-size: .95rem; color: var(--sub); font-weight: 650; }
-nav a:not(.brand) { border-bottom: 3px solid transparent; padding-top: 3px; }
-nav a.active, nav a:not(.brand):hover { color: var(--brand); border-bottom-color: currentColor; }
-.brand { gap: .55rem; font-size: 1.25rem; font-weight: 850; letter-spacing: -.055em; color: var(--ink); margin-right: 1rem; }
+nav { gap: .85rem; min-height: 4.25rem; }
+nav a { min-height: 44px; font-size: .9rem; color: var(--sub); font-weight: 650; white-space: nowrap; }
+nav a:hover { color: var(--brand); }
+.brand { gap: .55rem; font-size: 1.25rem; font-weight: 850; letter-spacing: -.055em; color: var(--ink); margin-right: auto; }
 .brand img { width: 2.05rem; height: 2.05rem; }
 #sound {
-  margin-left: auto; margin-right: -.8rem; display: grid; place-items: center;
-  min-width: 2.65rem; padding: .35rem; border: 0; color: var(--brand);
+  display: grid; place-items: center;
+  min-width: 44px; padding: .35rem; border: 0; color: var(--brand);
 }
 #sound[aria-pressed=false] { color: var(--sub); }
 #sound:hover { background: var(--soft); }
-#sound[hidden] + #restart { margin-left: auto; }
 #restart { border: 0; gap: .35rem; padding: .4rem 0 .4rem .4rem; color: var(--sub); font-size: .9rem; }
 #restart:hover { color: var(--brand); }
 #restart .icon { width: 1rem; }
@@ -473,8 +471,10 @@ dialog::backdrop { background: #161636ab; }
   @keyframes stamp { from { opacity: 0; transform: scale(.56); } }
   @keyframes reveal { from { opacity: 0; transform: translateY(.35rem); } }
 }
+@media (max-width: 1023px) {
+  nav { min-height: 3.75rem; }
+}
 @media (max-height: 44rem) and (min-width: 48.01rem) {
-  nav { min-height: 3.5rem; }
   main { padding-top: 1rem; }
   .panels { margin-top: 1rem; }
   .panel { padding-block: 1.1rem; }
@@ -491,8 +491,7 @@ dialog::backdrop { background: #161636ab; }
 }
 @media (max-width: 48rem) {
   :root { --classroom-width: min(93%, 36rem); }
-  .topbar .wrap { width: 93%; }
-  nav { min-height: 3.6rem; }
+  .topbar .wrap { width: 91%; }
   main { padding-top: 1rem; }
   .panels, .questions { grid-template-columns: minmax(0,1fr); }
   .panels { gap: .8rem; margin-top: .95rem; }
@@ -511,8 +510,7 @@ dialog::backdrop { background: #161636ab; }
 }
 @media (max-width: 32rem) {
   nav { gap: .7rem; }
-  #sound { margin-right: -.45rem; min-width: 2.22rem; }
-  .brand { font-size: 1rem; gap: .38rem; margin-right: .3rem; }
+  .brand { font-size: 1rem; gap: .38rem; }
   .brand img { width: 1.7rem; height: 1.7rem; }
   nav a, #restart { font-size: .82rem; }
   #restart { gap: .25rem; }
@@ -537,7 +535,6 @@ dialog::backdrop { background: #161636ab; }
 }
 @media (max-width: 23rem) {
   nav { gap: .45rem; }
-  #sound { margin-right: -.3rem; }
   #restart .icon { display: none; }
   .panel { padding-inline: .7rem; }
   .wallet { padding-inline: .55rem; gap: .3rem; }
@@ -545,7 +542,6 @@ dialog::backdrop { background: #161636ab; }
   .video-heading { padding: .5rem .65rem; }
 }
 @media (max-width: 48rem) and (max-height: 52rem) {
-  nav { min-height: 3.15rem; }
   main { padding-top: .6rem; }
   .panels { margin-top: .65rem; gap: .65rem; }
   .panel { padding-block: .75rem; }
@@ -575,6 +571,10 @@ dialog::backdrop { background: #161636ab; }
   #reason { line-height: 1.4; }
   #charge { font-size: .9rem; }
   #pay { padding: .48rem; }
+}
+@media (max-width: 48rem) and (max-height: 41rem) {
+  .panels { margin-top: .5rem; gap: .5rem; }
+  .panel { padding-block: .5rem; }
 }
 @media (forced-colors: active) {
   button[aria-pressed=true] { outline: 2px solid Highlight; }
