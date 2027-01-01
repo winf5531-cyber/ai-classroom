@@ -2,145 +2,149 @@
 <html lang="ko" data-theme="light">
   <head>
     <meta charset="UTF-8">
-    <base href="./">
+    <base href="/">
     <link rel="icon" type="image/svg+xml" href="images/classroom-mark.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#164f47">
+    <meta name="theme-color" content="#215efe">
+    <link rel="stylesheet" href="/classroom-theme.css">
     <title>AI 학습실 | 로그인 없이 쓰는 머신러닝 실습 사이트</title>
     <meta name="description" content="크롬북에서 코딩 없이 AI를 학습시켜 보세요. 문장, 사진, 숫자, 소리, 자세를 분류하고 새 데이터로 예측 결과를 확인하는 학생용 머신러닝 실습 사이트입니다.">
     <link rel="canonical" href="https://xn--ai-s05j7fz88f.kr/">
     <style>
-      html, body { min-height: 100%; margin: 0; background: #f7f9f6; }
-      body { font-family: system-ui, "Malgun Gothic", sans-serif; color: #243c32; }
+      html[data-theme], body { min-height: 100%; margin: 0; background: var(--paper); }
+      html body { font-family: var(--classroom-font); color: var(--ink); letter-spacing: -.025em; }
       lml-app { display: block; }
-      .home-intro { max-width: 78rem; margin: 0 auto 1.5rem; color: #1d3533; }
-      .home-intro h1 { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.9rem); font-weight: 750; line-height: 1.24; letter-spacing: -.045em; }
-      .home-intro p { margin: .75rem 0; color: #506460; line-height: 1.65; }
-      .home-intro nav { display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; }
-      .home-intro a, a[slot="home-tools"] { color: #175b4d; text-decoration: underline; text-underline-offset: .2em; }
-      .everyday-ai {
-        max-width: 78rem;
-        margin: clamp(3.25rem, 4.5vw, 4.25rem) auto 0;
-        color: #1d3533;
-        word-break: keep-all;
-      }
-      .activities-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-bottom: 1.15rem; }
-      .activities-heading::after { content: ""; flex: 1; height: 1px; margin-left: .45rem; background: #c8dad1; }
-      .activities-heading h2 {
-        display: flex; align-items: center; gap: .6rem; margin: 0;
-        font-size: 1.45rem; font-weight: 750; line-height: 1.4; letter-spacing: -.04em;
-      }
-      .activities-heading p { margin: .18rem 0 0; color: #506b60; font-size: .98rem; line-height: 1.5; letter-spacing: -.02em; }
-      .activities-list {
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-        border-radius: 1rem; border: 1px solid #d0e1d6; background: #eaf3ec;
-      }
-      .activities-list a {
-        position: relative;
-        display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
-        padding: 1.45rem 1.35rem; border-radius: .95rem;
-        text-decoration: none; color: #164f47;
-      }
-      .activities-list a + a::before {
-        position: absolute; content: ""; inset: 1.5rem auto 1.5rem 0;
-        width: 1px; background: #c6dace;
-      }
-      .activities-list img { width: 3.5rem; height: auto; }
-      .activities-list a > div { align-self: start; }
-      .activities-list h3 { margin: 0; font-size: 1.15rem; font-weight: 750; line-height: 1.4; letter-spacing: -.035em; }
-      .activities-list p { margin: .3rem 0 0; color: #425e55; font-size: .98rem; line-height: 1.55; text-wrap: balance; }
-      .activities-list svg { padding: .42rem; color: #216452; border-radius: 50%; background: #fff; }
-      .activities-list a:hover, .activities-list a:focus-visible { background: #dceee1; }
-      .activities-list a:is(:hover, :focus-visible) svg { background: #164f47; color: #fff; }
-      .activities-list a:focus-visible { z-index: 1; outline: 3px solid #28735c; outline-offset: 2px; }
-      @media (min-width: 58.01rem) and (max-height: 46rem) {
-        .home-intro { margin-bottom: 1rem; }
-        .home-intro p { margin: .5rem 0; text-wrap: pretty; }
-        .everyday-ai { margin-top: 2.75rem; }
-        .activities-heading { margin-bottom: .95rem; }
-        .activities-list a { padding-block: 1rem; }
-      }
-      @media (min-width: 58.01rem) and (max-width: 75rem) {
-        .activities-list a { gap: .75rem; padding-inline: 1rem; }
-        .activities-list img { width: 2.75rem; }
-        .activities-list h3 { font-size: 1.08rem; }
-        .activities-list p { font-size: .94rem; }
-        .activities-list svg { padding: .3rem; }
-      }
-      @media (max-width: 58rem) {
-        .everyday-ai { margin-top: 3rem; }
-        .activities-heading { margin-bottom: 1rem; }
-        .activities-list { grid-template-columns: 1fr; }
-        .activities-list a { padding-block: 1.1rem; }
-        .activities-list a + a::before { inset: 0 1.25rem auto; width: auto; height: 1px; }
-      }
-      @media (max-width: 41rem) {
-        .activities-heading { gap: .55rem; }
-        .activities-heading h2 { font-size: 1.22rem; gap: .45rem; }
-        .activities-heading svg { width: 1.65rem; height: auto; }
-        .activities-heading p { font-size: .9rem; }
-        .activities-list a { gap: .75rem; padding: 1.1rem .95rem; }
-        .activities-list img { width: 2.85rem; }
-        .activities-list h3 { font-size: 1.05rem; }
-        .activities-list p { font-size: .9rem; }
-        .activities-list svg { width: 1.1rem; height: auto; padding: .35rem; }
-      }
       lml-app:not(:defined) { padding: 2rem max(1.25rem, 4vw); }
+      .home-intro, .home-activities { margin: 0 auto; max-width: 71rem; word-break: keep-all; }
+      .home-intro h1 { margin: 0; color: var(--ink); font-size: var(--classroom-heading); font-weight: 850;
+        line-height: 1.3; letter-spacing: -.055em; text-wrap: balance; }
+      .home-intro p { margin: .55rem 0 clamp(1.2rem, 2.75vw, 2rem); color: var(--sub); line-height: 1.6; }
+      .everyday-ai { margin-top: clamp(1.35rem, 2.25vw, 1.85rem); }
+      .activities-heading { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+      .activities-heading::after { content: ""; height: 1px; flex: 1; background: #dbe3f3; }
+      .activities-heading h2 { font-size: 1.35rem; font-weight: 800; color: var(--ink); letter-spacing: -.045em; }
+      .activities-heading p { color: var(--sub); font-size: .94rem; }
+      .everyday-ai :is(h2,h3,p) { margin: 0; }
+      .activities-list, .lesson-links { display: grid; gap: clamp(.65rem, 1.25vw, 1rem); }
+      .activities-list { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .activity { position: relative;
+        display: flex; flex-direction: column; align-items: start;
+        padding: clamp(1rem, 1.75vw, 1.35rem); border-radius: var(--card-radius);
+        color: white; text-decoration: none; background-color: var(--brand);
+        background-image: radial-gradient(circle at 84% 97%, #ffffff0a 0 33%, #ffffff13 33% 39%, #ffffff09 39% 45%, transparent 45%); }
+      .activity.pay { background-color: #5545d7; }
+      .activity.mosaic { background-color: #1166a7; }
+      .activity:is(:hover,:focus-visible) { color: white; box-shadow: var(--brand-shadow); }
+      .activity h3 { font-size: clamp(1.1rem, 1.75vw, 1.32rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.4; }
+      .activity p { width: 66%; max-width: 15rem; padding: .4rem 0 .95rem; line-height: 1.5;
+        font-size: clamp(.85rem, 1.2vw, .95rem); text-wrap: balance; }
+      .activity img { position: absolute; right: 4%; bottom: 12%; width: 28%; height: auto; }
+      .activity.pay img { width: 31%; right: 3.5%; bottom: 15%; }
+      .activity span { display: inline-flex; align-items: center; gap: .32rem; margin-top: auto;
+        background: white; color: var(--ink); padding: .45rem .88rem; border-radius: 2rem;
+        font-size: .86rem; font-weight: 750; line-height: 1.4; }
+      .activity:hover span { background: var(--soft); }
+      .home-activities a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+      .classroom-note { margin: 1rem 0 0; text-align: center; text-wrap: balance; line-height: 1.65; font-size: .875rem; color: var(--sub); }
+      .lesson-links { margin: 1.1rem 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lesson-links a { display: flex; gap: .8rem; align-items: center; text-align: left;
+        min-height: 3.9rem; padding: .72rem 1.25rem; box-sizing: border-box; background: white;
+        border: 1px solid #d8e3fc; border-radius: 1rem; color: var(--brand-hover);
+        font-size: 1.125rem; line-height: 1.45; font-weight: 750; letter-spacing: -.035em; text-decoration: none; }
+      .lesson-links svg { flex: none; width: 1.4rem; height: 1.4rem; }
+      .lesson-links a::after { content: ""; flex: none; width: .5rem; height: .5rem; margin-left: auto;
+        border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+      .lesson-links a:hover { border-color: var(--brand); box-shadow: var(--brand-shadow); }
+      a[slot="home-tools"] { color: var(--brand-hover); text-decoration: underline; text-underline-offset: .2em; }
+      @media (min-width: 53rem) and (max-height: 49rem) {
+        .home-intro p { margin-bottom: 1.15rem; }
+        .everyday-ai { margin-top: 1rem; }
+        .activities-heading { margin-bottom: .55rem; }
+        .activity { padding-block: .85rem; }
+        .activity p { padding-block: .2rem .65rem; }
+        .lesson-links { margin-top: .8rem; }
+        .lesson-links a { min-height: 3.3rem; }
+      }
+      @media (max-width: 62rem) {
+        .lesson-links a { padding-inline: .95rem; font-size: 1.05rem; }
+      }
+      @media (min-width: 53rem) and (max-height: 42rem) {
+        .home-intro p { margin: .28rem 0 .85rem; }
+        .activity { padding-block: .72rem; }
+        .activity p { padding-bottom: .45rem; }
+        .lesson-links { margin-top: .65rem; }
+      }
+      @media (max-width: 53rem) {
+        .activities-list { grid-template-columns: minmax(0, 1fr); }
+        .activity { justify-content: center; min-height: 6.6rem; padding: .82rem 6.5rem .82rem 1.1rem; box-sizing: border-box; }
+        .activity p { width: auto; max-width: none; padding: .18rem 0 0; }
+        .activity img, .activity.pay img { width: 4.75rem; right: 1rem; bottom: 50%; transform: translateY(50%); }
+        .activity.pay img { width: 5.5rem; right: .65rem; }
+        .activity span { padding: 0; margin-top: .38rem; color: white; font-size: .8rem; }
+        .activity span, .activity:hover span { background: transparent; }
+        .lesson-links { grid-template-columns: minmax(0, 1fr); }
+        .lesson-links a { font-size: 1rem; min-height: 3.5rem; gap: .7rem; }
+      }
+      @media (max-width: 42rem) {
+        .home-intro h1 { font-size: clamp(1.3rem, 5.45vw, 1.65rem); }
+        .home-intro p { font-size: .9rem; margin: .35rem 0 .95rem; }
+        .activities-heading h2 { font-size: 1.15rem; }
+        .activities-heading p { font-size: .85rem; }
+        .classroom-note { font-size: .82rem; }
+        .lesson-links a { padding: .72rem .85rem; gap: .55rem; }
+        .lesson-links svg { width: 1.2rem; height: 1.2rem; }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-DF4fUh-a.js"></script>
+    <script defer src="/feedback/entry.js?v=1"></script>
+    <script type="module" crossorigin src="/assets/index-5dO_jTrh.js"></script>
     <meta name="google-site-verification" content="pIS2Qbg-Ww6OFKiyYR4LNjD204rDV6uSbASALe9HTW8">
   </head>
   <body>
     <lml-app>
       <header class="home-intro" slot="home-intro">
         <h1>나만의 데이터로 머신러닝 실습하기</h1>
-        <p>크롬북에서 로그인이나 코딩 없이 AI 모델을 만들어 보세요. 문장, 사진, 숫자, 소리, 자세 중 하나를 골라 직접 모은 예시로 학습시킬 수 있습니다.</p>
-        <nav aria-label="수업 안내">
-          <a href="guide.html">다섯 가지 분류 실습 안내</a>
-          <a href="text-classification.html">긍정과 부정 문장으로 감정 분석하기</a>
-        </nav>
+        <p>어떤 데이터로 AI를 학습시켜 볼까요?</p>
         <noscript><p>학습과 예측을 시작하려면 브라우저에서 자바스크립트를 켜세요.</p></noscript>
       </header>
-      <section class="everyday-ai" slot="home-activities" aria-labelledby="activities-title" aria-describedby="activities-subtitle">
-        <div class="activities-heading">
-          <h2 id="activities-title">
-            <svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="#195747" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 10c5-1 10 0 15 4 5-4 10-5 15-4v18c-6-1-11 0-15 4-4-4-9-5-15-4Z" fill="#d3e9d7"/>
-              <path d="M6 7c5 0 9 2 12 5 3-3 7-5 12-5v17c-4 0-9 2-12 5-3-3-8-5-12-5Z" fill="#fffef6"/>
-              <path d="M18 12v17M10 14l4 2m-4 3 4 2m8 0 4-2"/>
-              <path d="M26 2c1.2 4.4 2.5 5.7 7 7-4.5 1.2-5.8 2.5-7 7-1.2-4.5-2.5-5.8-7-7 4.5-1.3 5.8-2.6 7-7Z" fill="#ffdc89" stroke-width="1.55"/>
-            </svg>
-            심화 학습
-          </h2>
-          <p id="activities-subtitle">생활 속 AI 체험하기</p>
-        </div>
-        <div class="activities-list">
-          <a href="face-pay.html" aria-labelledby="face-pay-title" aria-describedby="face-pay-info">
-            <img src="images/classroom-shop.svg" width="60" height="60" alt="">
-            <div>
-              <h3 id="face-pay-title">얼굴 결제 체험하기</h3>
-              <p id="face-pay-info">나와 닮은 친구가 매점에서 내 포인트로 결제할 수 있을까요?</p>
-            </div>
-            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+      <div class="home-activities" slot="home-activities">
+        <nav class="lesson-links" aria-label="수업 안내">
+          <a href="guide.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+            다섯 가지 분류 실습 안내
           </a>
-          <a href="/3d" aria-labelledby="studio-title" aria-describedby="studio-info">
-            <img src="images/classroom-studio.svg" width="60" height="60" alt="">
-            <div>
+          <a href="text-classification.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2.5 5h9m-9 4h6"/></svg>
+            긍정과 부정 문장으로 감정 분석하기
+          </a>
+        </nav>
+        <section class="everyday-ai" aria-labelledby="activities-title" aria-describedby="activities-subtitle">
+          <div class="activities-heading">
+            <h2 id="activities-title">심화 학습</h2>
+            <p id="activities-subtitle">생활 속 AI 체험하기</p>
+          </div>
+          <div class="activities-list">
+            <a class="activity pay" href="face-pay.html" aria-label="얼굴 결제 체험하기" aria-describedby="pay-info">
+              <h3>얼굴 결제 체험</h3>
+              <p id="pay-info">나를 닮은 친구가 내 포인트로 결제할 수 있을까요?</p>
+              <span>체험하기 <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
+              <img src="images/classroom-shop.svg" width="270" height="160" alt="">
+            </a>
+            <a class="activity studio" href="https://xn--ai-s05j7fz88f.kr/3d" aria-labelledby="studio-title" aria-describedby="studio-info">
               <h3 id="studio-title">3D 인체 스튜디오</h3>
               <p id="studio-info">사진 한 장으로 움직이는 3D 얼굴을 만들어 보세요.</p>
-            </div>
-            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
-          </a>
-          <a href="/mosaic/" aria-labelledby="mosaic-title" aria-describedby="mosaic-info">
-            <img src="images/classroom-mosaic.svg" width="60" height="60" alt="">
-            <div>
+              <span>체험하기 <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
+              <img src="images/classroom-studio.svg" width="132" height="116" alt="">
+            </a>
+            <a class="activity mosaic" href="https://xn--ai-s05j7fz88f.kr/mosaic/" aria-labelledby="mosaic-title" aria-describedby="mosaic-info">
               <h3 id="mosaic-title">얼굴 모자이크</h3>
               <p id="mosaic-info">사진 속 얼굴을 모두 가리거나 등록한 사람만 가려 보세요.</p>
-            </div>
-            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
-          </a>
-        </div>
-      </section>
+              <span>체험하기 <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
+              <img src="images/classroom-mosaic.svg" width="132" height="116" alt="">
+            </a>
+          </div>
+        </section>
+        <p class="classroom-note">크롬북에서 로그인이나 코딩 없이 AI 모델을 만들어 보세요. 문장, 사진, 숫자, 소리, 자세 중 하나를 골라 직접 모은 예시로 학습시킬 수 있습니다.</p>
+      </div>
       <a slot="home-tools" href="https://yoginham.kr/" target="_blank" rel="noopener noreferrer" aria-label="요긴함 도구 모음 (새 탭)">요긴함 도구 모음 <span aria-hidden="true">↗</span></a>
     </lml-app>
   </body>

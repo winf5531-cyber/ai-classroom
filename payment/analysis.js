@@ -3,7 +3,7 @@ import { compare, side } from './network.js';
 import { model } from './portrait-weights.js';
 import { drawPortrait } from './portraits.js?v=3';
 import { portraits } from './catalog.js';
-import { customer } from './simulation.js?v=5';
+import { customer } from './simulation.js?v=8';
 
 function showFeatures(prefix, pixels, values) {
   const image = document.getElementById(prefix + '-image').getContext('2d');
@@ -16,13 +16,13 @@ function showFeatures(prefix, pixels, values) {
   const mid = graph.height / 2;
   const step = (graph.width + 4) / values.length;
   g.clearRect(0, 0, graph.width, graph.height);
-  g.fillStyle = '#acc5bc';
+  g.fillStyle = '#b4c4df';
   g.fillRect(0, mid - 1, graph.width, 2);
   values.forEach((v, i) => {
-    g.fillStyle = v >= 0 ? '#187568' : '#b05826';
+    g.fillStyle = v >= 0 ? '#5948da' : '#b05826';
     g.fillRect(i * step, mid, step - 4, -v * mid);
   });
-  const label = prefix === 'left' ? '등록한 얼굴' : '결제할 얼굴';
+  const label = prefix === 'left' ? '등록한 얼굴' : '결제 시도하는 얼굴';
   graph.setAttribute('aria-label', label + '의 특징값 ' + Array.from(values, v => v.toFixed(2)).join(', '));
 }
 
@@ -47,7 +47,7 @@ export function clearFeatures() {
       const canvas = document.getElementById(prefix + '-' + type);
       canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
     }
-    const label = prefix === 'left' ? '등록한 얼굴' : '결제할 얼굴';
+    const label = prefix === 'left' ? '등록한 얼굴' : '결제 시도하는 얼굴';
     document.getElementById(prefix + '-graph').setAttribute('aria-label', label + '의 특징값');
   }
 }

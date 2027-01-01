@@ -1,0 +1,21 @@
+/* Shared by the classroom, its shadow trees and the standalone lessons. */
+:root {
+  color-scheme: light;
+  --brand: #215efe;
+  --brand-hover: #164cd9;
+  --ink: #111d34;
+  --sub: #54647e;
+  --rule: #e3e8f0;
+  --paper: #f3f6fc;
+  --surface: #fff;
+  --tint: #f4f7fb;
+  --soft: #edf2ff;
+  --focus: #1749d8;
+  --card-radius: clamp(1rem, 2.1vw, 1.375rem);
+  --card-shadow: 0 6px 22px rgb(43 60 110 / 5.5%), 0 2px 4px rgb(40 60 110 / 2.5%);
+  --brand-shadow: 0 4px 10px rgb(33 94 254 / 16%);
+  --classroom-font: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --classroom-width: min(91%, 71rem);
+  --classroom-heading: clamp(1.6rem, 3.1vw, 2.25rem);
+  accent-color: var(--brand);
+}

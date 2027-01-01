@@ -3,62 +3,153 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#164f47">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#5948da">
+  <link rel="stylesheet" href="classroom-theme.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self' https://www.youtube-nocookie.com/embed/LbXPrPzora8; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>얼굴 결제 체험 | AI 학습실</title>
-  <meta name="description" content="가상 얼굴 그림으로 학습한 AI가 브라우저에서 두 얼굴의 유사도를 계산합니다. 카메라 없이 표정과 인증 기준을 바꿔 보고, 본인이 거절되거나 친구가 승인되는 이유를 알아보세요.">
+  <meta name="description" content="제공된 그림이나 내 얼굴로 모의 결제를 해 보세요. 두 얼굴의 유사도와 인증 기준에 따라 결제 결과가 어떻게 달라지는지 비교할 수 있습니다.">
   <link rel="canonical" href="https://xn--ai-s05j7fz88f.kr/face-pay.html">
   <link rel="icon" href="images/classroom-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="payment/style.css?v=5">
-  <script type="module" src="payment/app.js?v=5"></script>
+  <link rel="stylesheet" href="payment/style.css?v=16">
+  <script type="module" src="payment/app.js?v=15"></script>
+  <script defer src="feedback/entry.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <svg width="0" height="0" class="art" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="item-milk" viewBox="0 0 32 36">
-        <g stroke="#874e46" stroke-linejoin="round" stroke-width="1.6">
-          <path d="M4 11 9 5h13l5 6v21H4Z" fill="#ffd9d2"/>
-          <path d="M4 11h16l2-6M20 11v21m0-21h7" fill="#ed9f9f"/>
-          <path d="M9 2h13v4H9Z" fill="#fff4ea"/>
-          <path d="M7 20q0-5 5-3 5-2 5 3-1 6-5 7-4-1-5-7Z" fill="#e8696b"/>
-          <path d="M9 15l3 2 3-2" stroke="#367964" stroke-width="2.6" stroke-linecap="round"/>
-        </g>
+      <symbol id="item-milk" viewBox="0 0 54 60"><path d="M33 15V6l10-4" fill="none" stroke="#e86484" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 20 14 12h24l9 8v34l-13 4L7 54Z" fill="#ec8ba0"/><path d="M7 20h27v38L7 54Z" fill="#ffabb9"/><path d="M14 12h24l-4 8H7Z" fill="#fff6ec"/><path d="M14 12V7h24v5" fill="#ff829a"/><path d="M7 25h27v21L7 43Z" fill="#fff7eb"/><path d="M34 25h13v17l-13 4Z" fill="#ffd5cf"/><path d="M21 31c-8-3-10 6 0 11 9-5 8-14 0-11Z" fill="#ed4560"/><path d="m17 29 4 3 4-3-4 1-1-3Z" fill="#258565"/><path d="M17 49l8 1" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="item-apple" viewBox="0 0 54 60"><path d="M27 20Q6 10 5 30t14 22l8-1 8 1q16-4 14-22T27 20" fill="#fa505e"/><path d="M27 20q2-10-4-14" fill="none" stroke="#85513d" stroke-width="4" stroke-linecap="round"/><path d="M27 16Q29 3 46 6q-4 14-19 10" fill="#47af72"/><path d="M14 31q0-6 6-6" fill="none" stroke="#ffb9ac" stroke-linecap="round" stroke-width="4"/></symbol>
+      <symbol id="item-bread" viewBox="0 0 54 60"><path d="M3 31Q6 10 27 10t24 21v11Q27 56 3 42Z" fill="#d97d35"/><path d="M3 28Q27 38 51 28v9Q27 49 3 37Z" fill="#fff5d9"/><path d="M3 27Q7 8 27 8t24 19Q28 42 3 27Z" fill="#ffbb56"/><path d="m16 21 5-6m4 6 5-6m4 6 5-6" stroke="#d48139" stroke-width="3.5" stroke-linecap="round"/></symbol>
+      <symbol id="item-rice" viewBox="0 0 54 60">
+        <path d="M20 10q7-9 14 0l17 30q5 12-8 13H11Q-2 52 3 40Z" fill="#c9ccd9"/>
+        <path d="M20 9q7-9 14 0l17 29q4 10-8 10H11q-12 0-8-10Z" fill="#fffdf7" stroke="#dbdbe5" stroke-width="1.6"/>
+        <path d="M15 31q12-3 24 0v22H15Z" fill="#22484a"/><path d="M15 48h24v5H15Z" fill="#14353e"/>
+        <path d="m21 21 2-3m8-2 2 3m5 6-2-1m-23 6 2-2" fill="none" stroke="#e0d7c5" stroke-width="3" stroke-linecap="round"/>
+        <path d="m21 36 4-1m5 8 3-1" stroke="#568079" stroke-width="2.5" stroke-linecap="round"/>
       </symbol>
-      <symbol id="item-bread" viewBox="0 0 32 36">
-        <g stroke="#805028" stroke-width="1.7" stroke-linejoin="round">
-          <path d="M2 19q0-12 14-12t14 12q0 9-14 9T2 19Z" fill="#ffca77"/>
-          <path d="M2 18q14 6 28 0v5q-14 8-28 0Z" fill="#fff6df"/>
-          <path d="m8 13 2-2m4 3 3-3m3 4 2-2" stroke-linecap="round"/>
-        </g>
+      <symbol id="item-sandwich" viewBox="0 0 54 60">
+        <path d="M3 37h48v10q0 4-5 4H7q-4 0-4-4Z" fill="#da803d"/>
+        <path d="M3 38q4-6 10-1t10 0 10 0 10 0 8 1v7q-5-4-10-1t-10 0-10 0-10 0-8 1Z" fill="#50b873"/>
+        <path d="M4 31h46v8H4Z" fill="#ff7862"/><path d="m5 31 29 12 14-13" fill="#ffca3c"/>
+        <path d="M3 29 42 6q7-4 9 4v24H3Z" fill="#e9a14d"/><path d="M5 28 44 7q4-2 4 3v18Z" fill="#ffedbc"/>
+        <path d="m29 22 4-2m6-5 3-1" stroke="#f6cf8e" stroke-width="3" stroke-linecap="round"/>
       </symbol>
-      <symbol id="item-apple" viewBox="0 0 32 36">
-        <path d="M16 13Q5 7 3 17q-1 8 6 13 4 2 7 0 5 2 8-1 7-8 4-14-4-7-12-2Z" stroke="#923b36" fill="#ef7260" stroke-width="1.8"/>
-        <path d="M16 13q0-6-4-9" fill="none" stroke="#735338" stroke-linecap="round" stroke-width="2.3"/>
-        <path d="M16 10q1-8 10-6-2 7-10 6Z" fill="#8dba72" stroke="#30674a" stroke-width="1.6"/>
-        <path d="M8 19q0-3 3-3" fill="none" stroke="#ffddcc" stroke-width="2.7" stroke-linecap="round"/>
+      <symbol id="item-juice" viewBox="0 0 54 60">
+        <path d="m28 19 6-14h10" fill="none" stroke="#3587bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 17h38l-5 35q-1 4-5 4H18q-4 0-5-4Z" fill="#f79526"/><path d="M8 17h34l-5 34H13Z" fill="#ffc338"/>
+        <rect x="5" y="14" width="44" height="7" rx="3" fill="#ffdf89"/>
+        <circle cx="26" cy="37" r="11" fill="#fff9d4"/><circle cx="26" cy="37" r="8.4" fill="#ff9638"/>
+        <path d="M26 28v18m-8-13 16 8m-16 0 16-8" stroke="#fff9d4" stroke-width="1.7"/>
+        <path d="M27 28q2-8 11-6-2 8-11 6" fill="#389f62"/>
       </symbol>
+      <symbol id="item-donut" viewBox="0 0 54 60">
+        <path d="M3 31a24 23 0 1 0 48 0 24 23 0 1 0-48 0M20 30a7 7 0 1 0 14 0 7 7 0 1 0-14 0" fill-rule="evenodd" fill="#dd8944"/>
+        <path d="M3 29a24 22 0 0 1 48 0q0 13-7 9-4-3-6 3t-9 2-11 0-7-4-5-3-3-7M20 29a7 7 0 1 0 14 0 7 7 0 1 0-14 0" fill-rule="evenodd" fill="#fb82b2"/>
+        <g stroke-width="3.4" stroke-linecap="round"><path d="m15 18 3 3m18-3 4-1M15 34l-3-1" stroke="#fff3d5"/><path d="m24 15 3-2m13 15 3 2m-19 9 3 1" stroke="#ffda57"/><path d="m10 25 2 1m21 11 2-2" stroke="#764cc0"/></g>
+      </symbol>
+      <symbol id="item-cookie" viewBox="0 0 54 60">
+        <circle cx="27" cy="32" r="24" fill="#b76a3b"/><circle cx="27" cy="28" r="24" fill="#efaa5b"/>
+        <path d="M8 28Q10 10 29 9" fill="none" stroke="#ffd689" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="m15 18 8-3 2 8-7 2Zm18-6 6 4-3 6-7-4ZM9 32l6-4 4 7-7 3Zm13-2 6-4 4 7-7 3Zm15-3 8 1-2 8-7-2ZM21 41l6-2 3 6-7 2Zm13 0 4-4 3 4-4 3Z" fill="#744332"/>
+      </symbol>
+      <symbol id="item-icecream" viewBox="0 0 54 60">
+        <path d="m12 28 13 28q2 4 4 0l13-28Z" fill="#eda14e"/><path d="m18 37 14 12m-7-15 10 9m-13 4 14-12m-11 3-5 4" fill="none" stroke="#ffce77" stroke-width="2"/>
+        <path d="M9 25a18 18 0 1 1 36 0c7 9-4 13-8 8q-4 7-10 1-5 7-11-1C10 39 2 31 9 25Z" fill="#ff8fbc"/>
+        <path d="M16 18q3-7 11-7" fill="none" stroke="#ffc7d9" stroke-width="4" stroke-linecap="round"/>
+        <path d="m21 25 3-3m9-7 3 2m1 9-2 1" stroke="#fff4cb" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="item-water" viewBox="0 0 54 60">
+        <rect x="19" y="4" width="16" height="9" rx="2" fill="#4478da"/>
+        <path d="M20 13h14q0 4 5 7t4 10l-1 7q3 18-3 19H15q-6-1-3-19l-1-7q-1-7 4-10t5-7" fill="#82d5fc"/>
+        <path d="M16 28q0-4 5-7m-4 25v5" stroke="#dffaff" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="10" y="28" width="34" height="16" rx="3" fill="#4478da"/><path d="M27 30q-10 12 0 12t0-12" fill="#f1fcff"/>
+      </symbol>
+      <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1q4 4 0 8m3-11q6 7 0 14"/></symbol>
+      <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5"/></symbol>
+      <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="camera-icon" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+      <symbol id="image-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m3 18 5-5 3 3 5-6 5 5"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="coin" viewBox="0 0 28 28"><circle cx="14" cy="15" r="12" fill="#d78621"/><circle cx="14" cy="13" r="12" fill="#ffc649"/><circle cx="14" cy="13" r="9.2" stroke="#ffe488" stroke-width="1.5" fill="#ffb338"/><path d="M11.5 18v-10h3a3.1 3.1 0 0 1 0 6.2h-3" fill="none" stroke="#fff" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="face" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8.5 9v1.6m7-1.6v1.6m-7.2 3.8q3.8 4.1 7.4 0"/></symbol>
+      <symbol id="restart-icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 10.2a8.7 8.7 0 1 1 1.6 7.1"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M10 8.1v7.8l6-3.9Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4.5 20a7.5 6.2 0 0 1 15 0"/></symbol>
+      <symbol id="glasses" viewBox="0 0 24 24"><circle cx="6" cy="14" r="4.2"/><circle cx="18" cy="14" r="4.2"/><path d="M10.2 13q1.8-2 3.6 0M2 13l2-7h2m16 7-2-7h-2"/></symbol>
+      <symbol id="friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 5.5 0 0 1 13 0m-.3-15a3.5 3.5 0 0 1 0 6.5M17 15a5 5 0 0 1 4.5 5"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><path d="M8 17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-5 4V17Z"/><path d="M10 8.6a2.1 2.1 0 1 1 3.1 1.9q-1.1.5-1.1 1.5m0 2h.01"/></symbol>
+      <symbol id="scan" viewBox="0 0 100 100"><path d="M2 26V10a8 8 0 0 1 8-8h16m48 0h16a8 8 0 0 1 8 8v16M2 74v16a8 8 0 0 0 8 8h16m48 0h16a8 8 0 0 0 8-8V74" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="alert" viewBox="0 0 24 24"><path d="m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0ZM12 9v5m0 3v.1"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5.5 5.5 10.5-11"/></symbol>
+      <symbol id="range" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/></symbol>
     </defs>
   </svg>
   <header class="topbar">
     <nav class="wrap" aria-label="AI 학습실 이동">
       <a class="brand" href="./"><img src="images/classroom-mark.svg" width="36" height="36" alt="">AI 학습실</a>
-      <a class="home" href="./">
-        <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path d="m9 4-6 6 6 6M3 10h14"/></svg>홈으로
-      </a>
-      <button type="button" id="restart" hidden>
-        <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 4v5h5m-5 0a7 7 0 1 1 2 6"/></svg>처음부터
+      <a class="home" href="./" aria-label="홈으로">홈</a>
+      <a class="active" href="face-pay.html" aria-current="page">얼굴 결제</a>
+      <button type="button" id="sound" aria-label="결제 효과음" aria-pressed="true" title="결제 효과음 끄기" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#sound-on"/></svg>
       </button>
+      <button type="button" id="restart" hidden><svg class="icon" aria-hidden="true"><use href="#restart-icon"/></svg>처음부터</button>
     </nav>
   </header>
-  <main id="main" class="wrap">
-    <h1>얼굴 결제 체험</h1>
-    <p class="intro">결제가 될지 먼저 예상하고 ‘모의 결제하기’를 눌러 보세요. 얼굴을 누르면 다른 인물로 바꿀 수 있어요.</p>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="row heading">
+      <h1>얼굴 결제 체험</h1>
+      <div class="lesson-actions">
+        <button type="button" id="leave" hidden>종료하고 지우기</button>
+        <button type="button" id="watch" aria-haspopup="dialog" aria-controls="lesson-video" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+          원리 영상 보기
+        </button>
+      </div>
+    </div>
+    <section class="mode-picker" id="mode-picker" aria-labelledby="mode-title">
+      <h2 id="mode-title">어떤 얼굴로 체험할까요?</h2>
+      <div class="mode-options">
+        <button type="button" id="draw-mode" disabled class="mode-option" aria-label="제공된 그림으로 체험하기" aria-describedby="draw-info">
+          <span class="mode-art drawings" aria-hidden="true">
+            <canvas id="sample-owner" width="200" height="200"></canvas>
+            <canvas id="sample-friend" width="200" height="200"></canvas>
+          </span>
+          <strong>제공된 그림으로</strong>
+          <span id="draw-info">카메라 없이 인물과 표정을 바꿔 가며<br> 결제 결과를 비교해 보세요.</span>
+          <span class="mode-action">그림으로 시작하기 <svg class="icon" aria-hidden="true"><use href="#go"/></svg></span>
+        </button>
+        <button type="button" id="live-mode" disabled class="mode-option" aria-label="실제 얼굴로 체험하기" aria-describedby="live-info">
+          <span class="mode-art camera-art" aria-hidden="true">
+            <svg viewBox="0 0 166 116" width="166" height="116">
+              <rect x="68" y="82" width="30" height="25" rx="5" fill="#9796eb"/>
+              <rect x="45" y="102" width="76" height="9" rx="4.5" fill="#5559c0"/>
+              <rect x="12" y="10" width="142" height="82" rx="23" fill="#34316d"/>
+              <rect x="17" y="13" width="132" height="73" rx="20" fill="#6860df"/>
+              <circle cx="83" cy="49" r="31" fill="#c9caff"/>
+              <circle cx="83" cy="49" r="25" fill="#232950"/>
+              <circle cx="83" cy="49" r="17" fill="#3746a7"/>
+              <circle cx="90" cy="43" r="7" fill="#b2e7ff"/>
+              <circle cx="75" cy="57" r="3.5" fill="#8294ff"/>
+              <circle cx="130" cy="32" r="5" fill="#61faca"/>
+            </svg>
+          </span>
+          <strong>실제 얼굴로</strong>
+          <span id="live-info">내 사진을 올리거나 웹캠으로 등록하고<br> 웹캠 앞에서 결제해 보세요.</span>
+          <span class="mode-action">내 얼굴로 시작하기 <svg class="icon" aria-hidden="true"><use href="#go"/></svg></span>
+        </button>
+      </div>
+    </section>
     <noscript><p>체험을 시작하려면 브라우저에서 자바스크립트를 켜세요.</p></noscript>
     <p id="loading" role="status" hidden>얼굴 결제 체험을 준비하고 있어요.</p>
-    <p id="unavailable" role="alert" hidden>얼굴 그림을 분석할 수 없어 체험을 멈췄어요. <a href="face-pay.html">다시 불러오기</a></p>
+    <p id="unavailable" role="alert" hidden>얼굴 분석을 준비할 수 없어 체험을 멈췄어요. <a href="face-pay.html">다시 불러오기</a></p>
+    <div id="private-info" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
+      <p>본인 얼굴만 사용하세요. 사진과 얼굴 특징은 이 탭에서만 처리해요. <strong>종료하고 지우기</strong>를 누르면 등록 정보와 기록이 사라져요.</p>
+    </div>
     <div id="experiment" hidden>
-      <div class="panels">
+      <div class="panels" id="panels">
         <section class="panel people" aria-label="가상 인물 선택">
           <div class="faces">
             <div class="person">
@@ -68,9 +159,13 @@
                 <span id="owner-name"></span>
               </button>
             </div>
-            <svg class="compare" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><path d="M3 10h24m-5-6 6 6-6 6M8 4l-6 6 6 6"/></svg>
+            <div class="score" aria-live="polite" aria-atomic="true">
+              <span>얼굴 유사도</span>
+              <strong id="score-pending" role="img" title="결제 후 공개" aria-label="결제 후 공개">?</strong>
+              <strong id="score" hidden></strong>
+            </div>
             <div class="person">
-              <h2>결제할 얼굴</h2>
+              <h2>결제 시도하는 얼굴</h2>
               <button class="choose" type="button" id="payer" aria-haspopup="dialog" aria-controls="picker">
                 <canvas id="customer" class="portrait" aria-hidden="true" width="240" height="240"></canvas>
                 <span id="payer-name"></span>
@@ -78,60 +173,67 @@
             </div>
           </div>
           <div class="appearance">
-            <div class="person-options" role="group" aria-label="결제할 인물">
-              <button type="button" data-who="same" aria-pressed="false">본인</button>
-              <button type="button" data-who="self" aria-pressed="false">안경 쓴 본인</button>
-              <button type="button" data-who="friend" aria-pressed="true">친구</button>
+            <h2 id="buyer-title">결제 시도하는 사람</h2>
+            <label for="expression">표정 선택</label>
+            <div class="person-options" role="group" aria-labelledby="buyer-title">
+              <button type="button" data-who="same" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#person"/></svg>
+                본인
+              </button>
+              <button type="button" data-who="self" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#glasses"/></svg>
+                안경 쓴 본인
+              </button>
+              <button type="button" data-who="friend" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#friends"/></svg>
+                친구
+              </button>
             </div>
-            <select id="expression" aria-label="결제할 얼굴의 표정">
+            <select id="expression">
               <option value="normal">기본 표정</option>
               <option value="happy">웃는 표정</option>
               <option value="surprise">놀란 표정</option>
             </select>
           </div>
           <div class="wallet row">
-            <span><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 9V7a2 2 0 0 0-2-2H5a3 3 0 0 1 0-3h11v3M3 4v14a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2v-3"/><rect x="14" y="10" width="8" height="6" rx="2"/><path d="M17 13h.3"/></svg><span id="wallet-name"></span>의 가상 포인트</span>
+            <span><svg class="coin" aria-hidden="true"><use href="#coin"/></svg><span id="wallet-name"></span>의 가상 포인트</span>
             <strong id="balance"></strong>
           </div>
         </section>
         <section class="panel checkout" aria-label="매점 모의 결제">
           <div class="row item">
-            <div><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><use id="product-image" href="#item-milk"/></svg>
+            <div><svg class="product-art" viewBox="0 0 54 60" aria-hidden="true"><use id="product-image" href="#item-milk"/></svg>
               <select id="item" aria-label="매점 상품"></select>
             </div>
             <strong id="price"></strong>
           </div>
-          <div class="row score" aria-live="polite" aria-atomic="true">
-            <span>얼굴 유사도</span>
-            <span id="score-pending">
-              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
-              결제 후 공개
-            </span>
-            <strong id="score" hidden></strong>
+          <div class="row threshold">
+            <div><label for="threshold">인증 기준</label> <span id="threshold-help">(얼마나 닮아야 통과하게 할까요?)</span></div>
+            <output id="cut" for="threshold"></output>
           </div>
-          <div class="row threshold"><label for="threshold">인증 기준</label><output id="cut" for="threshold"></output></div>
-          <input id="threshold" type="range" min="0" max="100" value="80" step="1">
-          <div class="limits" aria-hidden="true"><span>0점</span><span>100점</span></div>
+          <input id="threshold" aria-describedby="threshold-help" type="range" min="0" max="100" value="80" step="1">
+          <div class="limits" aria-hidden="true"><span>0점부터 통과</span><span>100점만 통과</span></div>
           <div id="prompt" class="message">
-            <strong>AI는 같은 사람으로 볼까요?</strong>
-            <p>얼굴 유사도가 인증 기준 이상이면 본인으로 판단해요.</p>
+            <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
+            <div><strong id="question"></strong><p id="rule"></p></div>
           </div>
           <div role="status" aria-live="polite" aria-atomic="true">
             <div id="decision" class="message" hidden>
-              <strong id="outcome"></strong><p id="reason"></p>
+              <div class="decision-head"><strong id="outcome"></strong><span id="charge"></span></div>
+              <p id="reason"></p>
             </div>
           </div>
-          <button type="button" id="pay">모의 결제하기</button>
+          <button type="button" id="pay"><svg class="icon" aria-hidden="true"><use href="#face"/></svg><span id="pay-label">모의 결제하기</span></button>
         </section>
       </div>
       <details id="receipts" hidden>
-        <summary>최근 결제 기록</summary>
+        <summary><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>최근 결제 기록 <span id="receipt-count"></span></summary>
         <ol id="history" aria-label="최근 모의 결제 기록"></ol>
       </details>
     </div>
     <section class="questions" aria-label="함께 생각하기" id="questions" hidden>
       <details id="principle">
-        <summary>AI는 두 얼굴을 어떻게 비교할까요?</summary>
+        <summary><svg class="icon" aria-hidden="true"><use href="#face"/></svg>AI는 두 얼굴을 어떻게 비교할까요?</summary>
         <p>옷과 배경을 빼고 얼굴을 가로 20칸, 세로 20칸의 흑백 그림으로 줄여요. 신경망은 각 그림에서 특징값 16개를 뽑아요.</p>
         <div id="features" hidden>
           <div class="features">
@@ -141,9 +243,9 @@
               <canvas id="left-graph" width="508" height="96" role="img" aria-label="등록한 얼굴의 특징값"></canvas>
             </div>
             <div class="feature-row">
-              <strong>결제할 얼굴</strong>
-              <canvas id="right-image" width="20" height="20" role="img" aria-label="결제할 얼굴의 흑백 그림"></canvas>
-              <canvas id="right-graph" width="508" height="96" role="img" aria-label="결제할 얼굴의 특징값"></canvas>
+              <strong>결제 시도하는 얼굴</strong>
+              <canvas id="right-image" width="20" height="20" role="img" aria-label="결제 시도하는 얼굴의 흑백 그림"></canvas>
+              <canvas id="right-graph" width="508" height="96" role="img" aria-label="결제 시도하는 얼굴의 특징값"></canvas>
             </div>
           </div>
           <p>막대 하나가 특징값 하나예요. 두 줄의 막대가 비슷할수록 유사도가 높아요. 점수는 본인일 확률을 뜻하지 않아요.</p>
@@ -152,17 +254,144 @@
         <p>얼굴 선택 창의 ‘학습한 얼굴’은 이때 사용한 256명이에요. 새봄과 나래를 포함한 ‘새 얼굴’ 16명은 학습에 쓰지 않았어요. 처음 보는 얼굴도 잘 구별할까요?</p>
       </details>
       <details id="answer">
-        <summary>안경 쓴 본인은 통과하고 친구는 거절되는 기준은 몇 점일까요?</summary>
+        <summary><svg class="icon" aria-hidden="true"><use href="#range"/></svg>안경 쓴 본인은 통과하고 친구는 거절되는 기준은 몇 점일까요?</summary>
         <p id="range-hint">표정은 그대로 두고 ‘친구’와 ‘안경 쓴 본인’으로 한 번씩 모의 결제를 해 보세요. 최근 결제 기록에 두 점수가 모두 있으면 결제 직후에 비교할 수 있어요.</p>
         <p id="range-explanation" hidden></p>
         <p>유사도가 인증 기준과 같거나 높으면 인증을 통과해요. 기준을 너무 낮추면 친구가 내 포인트를 쓸 수 있고, 너무 높이면 나도 거절될 수 있어요.</p>
       </details>
     </section>
+    <details id="camera-guide" hidden>
+      <summary>웹캠으로 결제할 때 무엇을 비교하나요?</summary>
+      <p>AI가 사진에서 얼굴 한 개를 찾아 눈과 코의 위치를 맞춘 뒤, 얼굴의 특징을 128개의 숫자로 나타내요. 등록한 얼굴과 웹캠에 비친 얼굴의 특징을 비교해요.</p>
+      <p>두 특징을 나타내는 화살표의 방향이 비슷할수록 유사도 점수가 높아요. 본인일 확률을 뜻하지 않아요. 조명이나 각도가 달라지면 같은 사람도 점수가 바뀔 수 있어요.</p>
+      <p>실제 사람과 사진을 구별하는 기능은 없어요. 이 체험은 가상 포인트만 사용하며 실제 본인 인증이나 결제에 쓸 수 없어요.</p>
+    </details>
     <div class="lesson-info">
-      <span>카메라와 실제 돈을 사용하지 않아요. 그림은 이 브라우저에서만 분석해요.</span>
+      <span id="mode-note">얼굴 사진은 서버로 전송되지 않아요. 내 기기에서만 잠시 보관하고 처리해요. 실제 돈도 사용하지 않아요.</span>
       <a href="licenses.html#payment">AI 모델과 소스코드</a>
     </div>
+    <classroom-feedback violet></classroom-feedback>
   </main>
+  <template id="camera-mode">
+    <section class="panel live-people" aria-label="내 얼굴 등록">
+      <div class="registration">
+        <div id="reference">
+          <svg class="icon" id="reference-icon" aria-hidden="true"><use href="#face"/></svg>
+          <canvas id="reference-photo" aria-label="내가 등록한 얼굴" role="img" width="240" height="240" hidden></canvas>
+        </div>
+        <h2 id="register-title">내 얼굴 등록</h2>
+        <p role="status" id="register-status">얼굴이 정면으로 나온 내 사진을 사용하세요.</p>
+        <strong id="live-score" hidden></strong>
+        <div id="register-actions">
+          <input type="file" id="local-file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button type="button" id="file-button">
+            <svg class="icon" aria-hidden="true"><use href="#image-icon"/></svg>사진 올리기
+          </button>
+          <button type="button" id="register-camera">
+            <svg class="icon" aria-hidden="true"><use href="#camera-icon"/></svg>웹캠으로 촬영
+          </button>
+        </div>
+        <button type="button" id="clear-face" hidden>다시 등록</button>
+      </div>
+      <div class="wallet row">
+        <span><svg class="coin" aria-hidden="true"><use href="#coin"/></svg>내 가상 포인트</span>
+        <strong id="live-balance"></strong>
+      </div>
+    </section>
+    <dialog id="capture" aria-labelledby="capture-title" aria-describedby="camera-status">
+      <div class="row">
+        <h2 id="capture-title">웹캠으로 촬영</h2>
+        <button type="button" id="close-camera" aria-label="카메라 닫기" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="viewfinder" id="viewfinder">
+        <video id="preview" muted playsinline disablepictureinpicture aria-label="웹캠 미리보기"></video>
+        <div class="face-frame" aria-hidden="true"></div>
+        <svg class="icon" aria-hidden="true"><use href="#camera-icon"/></svg>
+      </div>
+      <p id="camera-status" role="status"></p>
+      <details id="camera-help">
+        <summary><svg class="icon" aria-hidden="true"><use href="#info"/></svg>웹캠이 안 켜지나요?</summary>
+        <div class="camera-settings">
+          <div id="device-row">
+            <label for="camera-device">카메라 변경</label>
+            <select id="camera-device" disabled><option value="">카메라 확인 중</option></select>
+          </div>
+          <div class="permission-row">
+            <span>사이트 권한</span>
+            <strong id="permission-state" role="status">확인 중</strong>
+            <button type="button" id="check-camera">다시 확인</button>
+          </div>
+          <div class="camera-actions">
+            <div id="permission-request" hidden></div>
+            <a id="windows-camera-settings" href="ms-settings:privacy-webcam" hidden>Windows 카메라 설정 열기<svg class="icon" aria-hidden="true"><use href="#go"/></svg></a>
+          </div>
+          <p id="camera-advice"></p>
+          <div id="apple-camera-help" hidden>
+            <button type="button" id="apple-camera-toggle" aria-expanded="false" aria-controls="apple-camera-steps">카메라 권한 설정 방법</button>
+            <div id="apple-camera-steps" hidden>
+              <p id="safari-help"><strong>Safari</strong>주소창의 페이지 메뉴 → 웹사이트 설정 → 카메라 → 허용을 선택하세요.</p>
+              <p><strong>Chrome</strong>주소창 왼쪽에 카메라 아이콘이 보이면 눌러서 허용하세요. 앱이 차단됐다면 설정 → 개인정보 보호 및 보안 → 카메라 → Chrome을 켜세요.</p>
+            </div>
+          </div>
+          <div id="camera-browser" hidden>
+            <p>앱 안에서 안 되면 주소를 복사해 <span id="suggested-browser">Chrome</span>에서 여세요.</p>
+            <button type="button" id="copy-address">주소 복사</button>
+            <input type="text" id="camera-url" aria-label="체험 주소" readonly hidden>
+          </div>
+        </div>
+      </details>
+      <button type="button" id="take-photo" disabled>이 얼굴 등록</button>
+    </dialog>
+  </template>
+  <template id="receipt">
+    <li>
+      <span class="role-label">지갑 주인</span>
+      <span class="name-badge holder"><canvas width="72" height="72" aria-hidden="true"></canvas><b></b></span>
+      <span class="role-label">구매자</span>
+      <span class="name-badge buyer"><canvas width="72" height="72" aria-hidden="true"></canvas><b></b></span>
+      <span class="receipt-look"><span class="relationship"></span><span class="mood"></span></span>
+      <div class="comparison"></div>
+      <span class="verdict"><svg class="icon" aria-hidden="true"><use/></svg><span></span></span>
+      <div class="receipt-charge">
+        <strong class="receipt-product"><svg viewBox="0 0 54 60" aria-hidden="true"><use/></svg><span></span></strong>
+        <strong class="charge-amount"></strong>
+      </div>
+    </li>
+  </template>
+  <template id="metrics">
+    <span class="metric measured"><span>유사도</span> <strong></strong></span>
+    <span class="relation" aria-hidden="true"></span>
+    <span class="metric required"><span>인증 기준</span> <strong></strong></span>
+  </template>
+  <dialog id="terminal" aria-label="모의 결제 단말기" closedby="none">
+    <div class="device">
+      <div class="purchase">
+        <svg viewBox="0 0 54 60" aria-hidden="true"><use id="purchase-art"/></svg>
+        <strong id="purchase"></strong>
+        <span id="purchase-price"></span>
+      </div>
+      <div class="terminal-screen" role="status" aria-atomic="true">
+        <div class="scanner" aria-hidden="true">
+          <canvas id="scan-face" width="240" height="240"></canvas>
+          <svg class="corners"><use href="#scan"/></svg>
+        </div>
+        <div class="seal" aria-hidden="true"><svg class="icon"><use id="seal-icon"/></svg></div>
+        <h2 id="terminal-label"></h2>
+        <p id="terminal-reason"></p>
+        <div class="comparison"></div>
+        <div class="terminal-wallet"><span>차감 포인트</span><strong id="terminal-charge"></strong></div>
+      </div>
+      <button type="button" id="confirm-payment" hidden>확인</button>
+    </div>
+    <div class="confetti" aria-hidden="true"></div>
+  </dialog>
+  <dialog id="lesson-video" aria-labelledby="video-title" closedby="any">
+    <div class="row video-heading">
+      <h2 id="video-title">얼굴 결제의 비밀</h2>
+      <button type="button" id="close-video" autofocus>닫기</button>
+    </div>
+    <div id="player"></div>
+  </dialog>
   <dialog id="picker" aria-labelledby="picker-title" aria-describedby="picker-note">
     <div class="row picker-top">
       <h2 id="picker-title">인물 고르기</h2>

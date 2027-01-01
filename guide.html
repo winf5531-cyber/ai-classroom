@@ -7,7 +7,10 @@
   <meta name="description" content="크롬북으로 하는 지도학습 수업을 준비하세요. 텍스트, 이미지, 숫자, 소리, 자세 분류 예시와 학습 데이터 저장 방법을 안내합니다.">
   <link rel="canonical" href="https://xn--ai-s05j7fz88f.kr/guide.html">
   <link rel="icon" href="images/classroom-mark.svg">
-  <link rel="stylesheet" href="guide.css?v=sample-cards">
+  <meta name="theme-color" content="#215efe">
+  <link rel="stylesheet" href="classroom-theme.css">
+  <link rel="stylesheet" href="guide.css?v=blue">
+  <script defer src="feedback/entry.js?v=1"></script>
 </head>
 <body id="top">
   <a class="skip" href="#start">본문으로 건너뛰기</a>
@@ -114,15 +117,25 @@
 
         <section id="payment">
           <h2>생활 속 AI로 배우는 얼굴 결제</h2>
-          <p>나래가 친구 새봄의 지갑으로 딸기 우유를 살 수 있을까요? <a href="face-pay.html">얼굴 결제 체험하기</a>를 열어 보세요. AI가 브라우저에서 두 얼굴 그림의 유사도를 계산합니다. 카메라와 실제 돈은 사용하지 않습니다.</p>
+          <p><a href="face-pay.html">얼굴 결제 체험하기</a>를 열고 체험 방식을 고르세요. 화면 위의 <strong>방식 변경</strong>을 누르면 처음으로 돌아갑니다. 두 방식 모두 가상 포인트만 씁니다.</p>
+          <h3>제공된 그림으로</h3>
+          <p>나래가 친구 새봄의 지갑으로 딸기 우유를 살 수 있을까요? <strong>그림으로 시작하기</strong>를 누르고 <strong>모의 결제하기</strong>를 선택하세요. 단말기에 나온 유사도와 인증 기준을 비교한 뒤 <strong>확인</strong>을 누르세요. 카메라는 필요하지 않습니다.</p>
+          <ul>
+            <li><strong>다른 상품을 사려면?</strong> <strong>딸기 우유</strong>를 눌러 열 가지 상품 중 하나를 고르세요. 결제가 승인되면 지갑 주인의 포인트에서 상품 가격이 빠져나갑니다.</li>
+            <li><strong>다른 친구라면?</strong> 결제 후 <strong>다른 친구로 바꾸기</strong>를 누르거나 얼굴 그림을 눌러 직접 골라 보세요. AI가 처음 보는 새 얼굴 16명과 학습한 얼굴 256명이 있습니다.</li>
+            <li><strong>안경을 쓰면?</strong> <strong>본인</strong>과 <strong>안경 쓴 본인</strong>으로 결제해 보세요. 웃거나 놀란 표정도 선택할 수 있습니다.</li>
+            <li><strong>인증 기준을 높이면?</strong> 같은 얼굴로 기준만 80점에서 90점으로 올려 보세요. <strong>최근 결제 기록</strong>에서 유사도와 결제 결과 중 무엇이 달라졌는지 비교해 보세요.</li>
+          </ul>
+          <h3>실제 얼굴로</h3>
           <ol>
-            <li>인증 기준이 <strong>80점</strong>일 때 나래의 결제가 승인될지 예상해 보세요. <strong>모의 결제하기</strong>를 누르면 얼굴 유사도와 결제 결과가 나옵니다. 새봄의 잔액은 어떻게 됐나요?</li>
-            <li>두 얼굴은 그대로 두고 인증 기준만 <strong>90점</strong>으로 올리세요. 조건을 바꾸면 결과가 다시 가려집니다. 한 번 더 결제하고 두 결과를 비교하세요.</li>
-            <li>90점에서 <strong>안경 쓴 본인</strong>을 선택하고 결제해 보세요. 새봄은 통과할까요? 아래의 <strong>안경 쓴 본인은 통과하고 친구는 거절되는 기준은 몇 점일까요?</strong>를 열어 두 점수를 비교하세요.</li>
-            <li><strong>본인</strong>을 선택하거나 <strong>기본 표정</strong>을 웃는 표정이나 놀란 표정으로 바꿔 다시 결제해 보세요. <strong>AI는 두 얼굴을 어떻게 비교할까요?</strong>를 열어 그림과 특징값을 비교하세요.</li>
-            <li><strong>등록한 얼굴</strong>과 <strong>결제할 얼굴</strong>의 그림이나 이름을 눌러 인물을 바꿔 보세요. <strong>새 얼굴</strong> 16명은 AI가 학습할 때 보지 못한 인물입니다. <strong>학습한 얼굴</strong> 256명은 번호 범위나 이전, 다음 버튼으로 찾을 수 있습니다.</li>
-            <li><strong>최근 결제 기록</strong>에서 최대 여섯 건을 비교하세요. <strong>처음부터</strong>를 누르거나 새로고침하면 새봄과 나래로 돌아가고 기록이 지워집니다. 각 지갑에는 다시 10,000포인트가 들어 있습니다.</li>
+            <li><strong>내 얼굴로 시작하기</strong>를 누르세요. <strong>사진 올리기</strong>로 본인만 나온 JPG, PNG, WebP 사진을 고르거나, <strong>웹캠으로 촬영</strong>을 눌러 카메라를 허용한 뒤 <strong>이 얼굴 등록</strong>을 누르세요.</li>
+            <li>상품과 인증 기준을 고르고 <strong>웹캠으로 결제하기</strong>를 누르세요. 얼굴이 화면에 들어오면 <strong>모의 결제하기</strong>를 누르세요. 그 순간의 얼굴과 등록한 얼굴을 비교합니다.</li>
+            <li><strong>확인</strong>을 누른 뒤 표정이나 조명을 바꿔 시도해 보세요. 마칠 때는 <strong>종료하고 지우기</strong>를 누르세요.</li>
           </ol>
+          <p>등록 사진과 얼굴 특징은 이 탭에서만 처리합니다. 사진 없이 체험하려면 그림을 고르세요. 모의 결제는 사진과 실제 사람을 구별하지 못하므로 본인 인증 용도로 쓸 수 없습니다.</p>
+          <h3>두 방식에서 함께 쓰는 기능</h3>
+          <p>잔액이 부족해 결제에 실패하면 <strong>포인트 채우기</strong>로 기록을 유지한 채 계속할 수 있습니다. <strong>처음부터</strong>를 누르거나 새로고침하면 기록이 지워집니다.</p>
+          <p>체험 방식을 고르기 전이나 체험 중에 화면 위의 <strong>원리 영상 보기</strong>를 누르세요. 영상을 닫으면 등록한 얼굴과 포인트는 그대로 유지됩니다.</p>
         </section>
         <section id="scores">
           <h2>예측 점수 읽기</h2>
@@ -141,10 +154,23 @@
           <h2>카메라와 마이크 설정</h2>
           <dl>
             <dt>카메라나 마이크를 열 수 없어요.</dt><dd>HTTPS 주소로 접속하고 브라우저의 사이트 권한을 확인하세요. 이 컴퓨터에서 직접 실행할 때는 로컬 주소도 사용할 수 있습니다. 이미지 분류와 자세 분류에서는 사진 파일을 올려 실습할 수도 있습니다.</dd>
+            <dt>얼굴 결제에서 웹캠이 열리지 않아요.</dt>
+            <dd>촬영 창에서 <strong>웹캠이 안 켜지나요?</strong>를 펼치세요. 카메라가 두 대 이상이면 <strong>카메라 변경</strong>에서 다른 카메라를 고르세요. 이름이 없는 카메라는 ‘카메라 1’, ‘카메라 2’처럼 번호로 표시됩니다. 등록할 때 고른 카메라는 결제할 때도 사용합니다.</dd>
+            <dd>‘목록 확인 불가’가 보이면 카메라 연결을 확인하고 <strong>다시 확인</strong>을 누르세요. 다른 앱 안에서 열리지 않으면 <strong>주소 복사</strong>를 눌러 Safari나 Chrome에서 여세요.</dd>
+            <dt>카메라 권한이 차단됐어요.</dt>
+            <dd>촬영 창의 <strong>사이트 권한</strong>을 확인하세요. 카메라 사용 버튼이 보이면 눌러서 허용하세요. 주소창 옆 사이트 설정에서도 권한을 바꿀 수 있습니다. <strong>다시 확인</strong>은 카메라를 켜지 않고 권한과 장치 목록을 확인합니다. 설정을 바꾼 뒤 <strong>다시 시도</strong>를 눌러 카메라를 여세요.</dd>
+            <dt>아이패드에서 카메라를 어떻게 허용하나요?</dt>
+            <dd>촬영 창에 <strong>카메라 권한 설정 방법</strong>이 보이면 눌러서 안내를 펼치세요.</dd>
+            <dd><strong>Safari</strong>에서는 주소창의 페이지 메뉴 → 웹사이트 설정 → 카메라 → 허용을 선택하세요. 메뉴를 찾기 어렵다면 아이패드 설정 → 앱 → Safari → 카메라에서 ‘묻기’를 선택하고 이 사이트에 돌아와 카메라 사용을 허용하세요.</dd>
+            <dd><strong>Chrome</strong>에서는 주소창 왼쪽에 카메라 아이콘이 보이면 눌러서 허용하세요. 앱이 차단됐다면 아이패드 설정 → 개인정보 보호 및 보안 → 카메라 → Chrome을 켜세요.</dd>
+            <dt>사이트에서 허용했는데도 카메라가 열리지 않아요.</dt>
+            <dd><strong>Windows</strong>에서는 촬영 창의 <strong>Windows 카메라 설정 열기</strong>를 누르세요. 설정이 열리지 않으면 시작 메뉴에서 ‘카메라 개인 정보 설정’을 검색하세요. 카메라 액세스와 데스크톱 앱의 카메라 사용을 확인하세요.</dd>
+            <dd><strong>크롬북</strong>에서는 오른쪽 아래 시간 → 설정 → 개인 정보 보호 및 보안 → 개인 정보 보호 설정에서 카메라 액세스를 확인하세요. 학교에서 설정을 잠갔다면 선생님께 알려 주세요.</dd>
             <dt>자세 미리보기에 빨간 X가 보여요.</dt><dd>카메라가 여러 대라면 미리보기 위의 <strong>사용할 카메라</strong>에서 실제 웹캠을 고르세요. LG 그램에서는 <strong>LGE FHD Camera</strong>를 선택하세요.</dd>
             <dt>첫 녹음이 시작되지 않아요.</dt><dd>소리 활동은 처음에 외부에서 공통 음성 모델을 받아옵니다. 인터넷 연결과 마이크 권한을 확인하세요. 이미지와 자세 활동용 모델은 AI 학습실 사이트에서 받아옵니다.</dd>
           </dl>
         </section>
+        <classroom-feedback></classroom-feedback>
         <footer><a href="./">AI 학습실로 돌아가기 →</a><a href="#top" aria-label="설명서 맨 위로">맨 위로 ↑</a></footer>
       </div>
     </div>

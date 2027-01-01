@@ -78,7 +78,7 @@ export function setupPicker(onSelect) {
   return function open(slot, current) {
     target = slot;
     selected = current;
-    get('picker-title').textContent = slot === 'owner' ? '등록할 얼굴 고르기' : '결제할 얼굴 고르기';
+    get('picker-title').textContent = slot === 'owner' ? '등록할 얼굴 고르기' : '결제 시도하는 얼굴 고르기';
     const index = learnedFaces.indexOf(current);
     show(index !== -1, Math.floor(index / pageSize));
     dialog.showModal();

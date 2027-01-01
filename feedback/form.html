@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://script.google.com/macros/s/AKfycbxDUZAX1P6Z9zc9bPL59gipe59gnKtawaAAE3H4lGWDFVWfWVvCEvxJQ9R4SzkhpS0u/exec https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <title>AI 학습실 건의/신고</title>
+  <link rel="stylesheet" href="../classroom-theme.css">
+  <link rel="stylesheet" href="form.css?v=1">
+  <script defer src="form.js?v=1"></script>
+</head>
+<body>
+  <main>
+    <form method="post" autocomplete="off" novalidate>
+      <div>
+        <label for="title">제목</label>
+        <input id="title" name="title" required maxlength="100" placeholder="무엇을 개선하면 좋을까요?">
+      </div>
+      <div>
+        <label for="reply">답변 받을 메일</label>
+        <input id="reply" name="reply" type="email" required maxlength="254" inputmode="email"
+               autocapitalize="none" spellcheck="false" placeholder="example@school.kr">
+      </div>
+      <div>
+        <div class="row"><label for="body">내용</label><span id="count">0 / 3,000</span></div>
+        <textarea id="body" name="body" required maxlength="3000" rows="5"
+                  placeholder="건의할 점이나 오류가 생긴 화면과 상황을 알려 주세요." aria-describedby="privacy"></textarea>
+        <p id="privacy">본문에는 학생 이름, 연락처, 비밀번호를 적지 마세요.</p>
+      </div>
+      <input name="website" tabindex="-1" aria-hidden="true" autocomplete="off" hidden>
+      <label class="consent"><input name="consent" type="checkbox" required value="yes">
+        <span>답변을 위한 이메일 주소 수집과 이용에 동의합니다.</span>
+      </label>
+      <p id="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" id="cancel">취소</button>
+        <button type="submit" class="primary">보내기</button>
+      </div>
+    </form>
+    <section id="done" role="status" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+      <h3>건의/신고를 접수했습니다.</h3>
+      <p>24시간 이내에 답변(또는 오류 수정) 드립니다.</p>
+      <button type="button" class="primary" id="ok">확인</button>
+    </section>
+  </main>
+</body>
+</html>
